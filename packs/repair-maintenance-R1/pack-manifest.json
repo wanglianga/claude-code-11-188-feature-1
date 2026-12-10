@@ -1,0 +1,74 @@
+{
+  "pack": "repair-maintenance-R1",
+  "release": "R1",
+  "editionLabel": "旧版（柜台印出版次）",
+  "builtAt": "2026-12-10T18:44:44.519Z",
+  "repoRootHint": "构建机源码路径；映射按 src/ 相对路径归一化展示",
+  "publicEntry": "/R1/",
+  "sharedQueryModule": {
+    "source": "src/catalog/query.ts",
+    "bytes": 4131,
+    "sha256": "5a8c52152d93e599be860accd041d30e6a108fab50daec3f9d8d73c07ed3149c",
+    "note": "两版共有查询模块（版次识别/哈希路由/二维码载荷/回执构造），已打包进 app-index chunk"
+  },
+  "sharedOutletsData": {
+    "source": "data/outlets.json",
+    "bytes": 787,
+    "sha256": "a50042910fa7b93dc12a172e7c38c181eb85e0e756c6bc61cd3305db13f843ae"
+  },
+  "editionHoursTable": {
+    "source": "src/releases/r1/hours.ts",
+    "data": "data/edition-hours.json",
+    "throwLine": 16,
+    "errorId": "R1-hours-error",
+    "marker": "[R1]"
+  },
+  "chunks": [
+    {
+      "kind": "shared-print",
+      "module": "src/print/hours.ts",
+      "role": "两版共有的柜台打印模块",
+      "jsChunk": "hours-BCzLuDYx.js",
+      "mapFile": "maps/hours-BCzLuDYx.js.map",
+      "mapBytes": 687,
+      "sources": [
+        "../../../src/print/hours.ts"
+      ]
+    },
+    {
+      "kind": "edition-hours",
+      "module": "src/releases/r1/hours.ts",
+      "role": "R1 专属营业表（版次差异所在）",
+      "jsChunk": "hours-BzywsOJ-.js",
+      "mapFile": "maps/hours-BzywsOJ-.js.map",
+      "mapBytes": 1712,
+      "sources": [
+        "../../../src/releases/r1/hours.ts"
+      ]
+    },
+    {
+      "kind": "app-index",
+      "module": "src/App.tsx",
+      "role": "应用入口 + 两版共有查询模块（catalog/query.ts 已打包在内）",
+      "jsChunk": "assets/index-1xexiUjG.js",
+      "mapFile": "maps/index-1xexiUjG.js.map",
+      "mapBytes": 912414,
+      "sources": [
+        "../../../node_modules/react/cjs/react-jsx-runtime.production.js",
+        "../../../node_modules/react/jsx-runtime.js",
+        "../../../node_modules/react/cjs/react.production.js",
+        "../../../node_modules/react/index.js",
+        "../../../node_modules/scheduler/cjs/scheduler.production.js",
+        "../../../node_modules/scheduler/index.js",
+        "../../../node_modules/react-dom/cjs/react-dom.production.js",
+        "../../../node_modules/react-dom/index.js",
+        "../../../node_modules/react-dom/cjs/react-dom-client.production.js",
+        "../../../node_modules/react-dom/client.js",
+        "../../../src/catalog/query.ts",
+        "../../../src/generated/qr-codes-r1.ts",
+        "../../../src/App.tsx",
+        "../../../src/main.tsx"
+      ]
+    }
+  ]
+}

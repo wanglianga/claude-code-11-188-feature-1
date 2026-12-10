@@ -1,0 +1,34 @@
+[
+  {
+    "id": "songqiao",
+    "name": "松桥维修网点",
+    "street": "松桥",
+    "address": "松桥路 21 号",
+    "phone": "0571-8800-1101",
+    "counter": "松桥路 21 号柜台"
+  },
+  {
+    "id": "hekou",
+    "name": "河口维修网点",
+    "street": "河口",
+    "address": "河口街 7 号",
+    "phone": "0571-8800-1102",
+    "counter": "河口街 7 号柜台"
+  },
+  {
+    "id": "qingshi",
+    "name": "青石桥维修网点",
+    "street": "青石桥",
+    "address": "青石桥路 9 号",
+    "phone": "0571-8800-1103",
+    "counter": "青石桥路 9 号柜台"
+  },
+  {
+    "id": "donggang",
+    "name": "东港维修网点",
+    "street": "东港",
+    "address": "东港路 33 号",
+    "phone": "0571-8800-1104",
+    "counter": "东港路 33 号柜台"
+  }
+]

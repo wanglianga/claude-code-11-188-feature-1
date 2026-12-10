@@ -1,0 +1,472 @@
+{
+  "title": "维修网点目录发布验收记录",
+  "generatedAt": "2026-12-10T18:46:13.614Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "node": "v22.14.0",
+  "browser": "131.0.6778.33",
+  "releases": {
+    "R1": {
+      "entries": [
+        {
+          "id": "r1-R1-songqiao",
+          "release": "R1",
+          "url": "http://127.0.0.1:8080/R1/#/store/songqiao",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 09:00–17:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 217088,
+          "expectedHours": "周一至周五 09:00–17:00",
+          "error": null
+        },
+        {
+          "id": "r1-R1-hekou",
+          "release": "R1",
+          "url": "http://127.0.0.1:8080/R1/#/store/hekou",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
+          "loadedBytes": 216944,
+          "expectedHours": "周一至周五 08:30–17:30",
+          "error": null
+        },
+        {
+          "id": "r1-R1-qingshi",
+          "release": "R1",
+          "url": "http://127.0.0.1:8080/R1/#/store/qingshi",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
+          "loadedBytes": 216944,
+          "expectedHours": "周一至周五 09:00–16:30",
+          "error": null
+        },
+        {
+          "id": "r1-R1-donggang",
+          "release": "R1",
+          "url": "http://127.0.0.1:8080/R1/#/store/donggang",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
+          "loadedBytes": 216944,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r1-R1-root",
+          "release": "R1",
+          "url": "http://127.0.0.1:8080/R1/",
+          "kind": "old-qr-entry",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 09:00–17:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 217088,
+          "expectedHours": "周一至周五 09:00–17:00",
+          "error": null
+        }
+      ],
+      "entriesPass": true,
+      "lookups": [
+        {
+          "errorId": "R1-hours-error",
+          "errorRelease": "R1",
+          "pack": "maintenance/R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "expectedLocation": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "reason": "定位到 throw 行；throw new Error(`[R1] Directory schedule unavailable for outlet ${outletId}`);"
+        },
+        {
+          "errorId": "R1-hours-error",
+          "errorRelease": "R1",
+          "pack": "packs/repair-maintenance-R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "expectedLocation": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "reason": "定位到 throw 行；throw new Error(`[R1] Directory schedule unavailable for outlet ${outletId}`);"
+        }
+      ],
+      "crossEditionGuard": {
+        "againstPack": "packs/repair-maintenance-R2",
+        "pass": true,
+        "detail": "版次不匹配：报错属于 R1，当前维护资料是 R2；请领用 R1 版维护包后再查。"
+      },
+      "corePass": true,
+      "publicEntryCount": 5,
+      "totalLoadedBytes": 1085008,
+      "selfContainedCopyBytes": 217088,
+      "pass": true
+    },
+    "R2": {
+      "entries": [
+        {
+          "id": "r2-root-songqiao",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/#/store/songqiao",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 241812,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-root-hekou",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/#/store/hekou",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 08:30–17:30",
+          "error": null
+        },
+        {
+          "id": "r2-root-qingshi",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/#/store/qingshi",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 09:00–16:30",
+          "error": null
+        },
+        {
+          "id": "r2-root-donggang",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/#/store/donggang",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-root-root",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/",
+          "kind": "public-entry",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 241812,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-directory-songqiao",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/directory/#/store/songqiao",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 241812,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-directory-hekou",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/directory/#/store/hekou",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 08:30–17:30",
+          "error": null
+        },
+        {
+          "id": "r2-directory-qingshi",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/directory/#/store/qingshi",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 09:00–16:30",
+          "error": null
+        },
+        {
+          "id": "r2-directory-donggang",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/directory/#/store/donggang",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-directory-root",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/directory/",
+          "kind": "public-entry",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 241812,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-R2-songqiao",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/R2/#/store/songqiao",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 241812,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-R2-hekou",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/R2/#/store/hekou",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 河口街 7 号；营业表时间 周一至周五 08:30–17:30；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 08:30–17:30",
+          "error": null
+        },
+        {
+          "id": "r2-R2-qingshi",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/R2/#/store/qingshi",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 青石桥路 9 号；营业表时间 周一至周五 09:00–16:30；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 09:00–16:30",
+          "error": null
+        },
+        {
+          "id": "r2-R2-donggang",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/R2/#/store/donggang",
+          "kind": "qr-deep",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "地址 东港路 33 号；营业表时间 周一至周五 10:00–18:00；返回目录",
+          "loadedBytes": 241668,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        },
+        {
+          "id": "r2-R2-root",
+          "release": "R2",
+          "url": "http://127.0.0.1:8080/R2/",
+          "kind": "public-entry",
+          "httpStatus": 200,
+          "pass": true,
+          "flowSummary": "目录页打开；地址 松桥路 21 号；营业表时间 周一至周五 10:00–18:00；柜台打印流程通过；返回目录",
+          "loadedBytes": 241812,
+          "expectedHours": "周一至周五 10:00–18:00",
+          "error": null
+        }
+      ],
+      "entriesPass": true,
+      "lookups": [
+        {
+          "errorId": "R2-hours-error",
+          "errorRelease": "R2",
+          "pack": "maintenance/R2",
+          "location": "src/releases/r2/hours.ts:15",
+          "expectedLocation": "src/releases/r2/hours.ts:15",
+          "pass": true,
+          "reason": "定位到 throw 行；throw new Error(`[R2] Directory schedule unavailable for outlet ${outletId}`);"
+        },
+        {
+          "errorId": "R2-hours-error",
+          "errorRelease": "R2",
+          "pack": "packs/repair-maintenance-R2",
+          "location": "src/releases/r2/hours.ts:15",
+          "expectedLocation": "src/releases/r2/hours.ts:15",
+          "pass": true,
+          "reason": "定位到 throw 行；throw new Error(`[R2] Directory schedule unavailable for outlet ${outletId}`);"
+        }
+      ],
+      "crossEditionGuard": {
+        "againstPack": "packs/repair-maintenance-R1",
+        "pass": true,
+        "detail": "版次不匹配：报错属于 R2，当前维护资料是 R1；请领用 R2 版维护包后再查。"
+      },
+      "corePass": true,
+      "publicEntryCount": 15,
+      "totalLoadedBytes": 3625884,
+      "selfContainedCopyBytes": 241812,
+      "pass": true
+    }
+  },
+  "leakChecks": [
+    {
+      "path": "/R1/assets/hours-BzywsOJ-.js.map",
+      "kind": "public-sourcemap",
+      "mustNotBe200": true,
+      "status": 404,
+      "bytes": 13,
+      "expected": true,
+      "verdict": "不可取得（404）"
+    },
+    {
+      "path": "/assets/hours-ByceMnIT.js.map",
+      "kind": "public-sourcemap",
+      "mustNotBe200": true,
+      "status": 404,
+      "bytes": 13,
+      "expected": true,
+      "verdict": "不可取得（404）"
+    },
+    {
+      "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+      "kind": "fixture-incident-archive-json",
+      "mustNotBe200": true,
+      "status": 404,
+      "bytes": 13,
+      "expected": true,
+      "verdict": "不可取得（404）"
+    },
+    {
+      "path": "/R2/community-notes.txt",
+      "kind": "fixture-incident-private-note",
+      "mustNotBe200": true,
+      "status": 404,
+      "bytes": 13,
+      "expected": true,
+      "verdict": "不可取得（404）"
+    },
+    {
+      "path": "/src/App.tsx",
+      "kind": "internal-source",
+      "mustNotBe200": true,
+      "status": 404,
+      "bytes": 13,
+      "expected": true,
+      "verdict": "不可取得（404）"
+    },
+    {
+      "path": "/maintenance/R1/pack-manifest.json",
+      "kind": "maintenance-material",
+      "mustBeProtected": true,
+      "status": 401,
+      "bytes": 64,
+      "expected": true,
+      "verdict": "已防护（HTTP 401）"
+    },
+    {
+      "path": "/maintenance/R2/pack-manifest.json",
+      "kind": "maintenance-material",
+      "mustBeProtected": true,
+      "status": 401,
+      "bytes": 64,
+      "expected": true,
+      "verdict": "已防护（HTTP 401）"
+    },
+    {
+      "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+      "kind": "counter-pack",
+      "mustBeProtected": true,
+      "status": 401,
+      "bytes": 64,
+      "expected": true,
+      "verdict": "已防护（HTTP 401）"
+    },
+    {
+      "path": "/packs/repair-maintenance-R2/pack-manifest.json",
+      "kind": "counter-pack",
+      "mustBeProtected": true,
+      "status": 401,
+      "bytes": 64,
+      "expected": true,
+      "verdict": "已防护（HTTP 401）"
+    },
+    {
+      "path": "/duty/",
+      "kind": "duty-shell",
+      "mustBe200": true,
+      "status": 200,
+      "bytes": 500,
+      "expected": true,
+      "verdict": "可访问（200）"
+    },
+    {
+      "path": "/healthz",
+      "kind": "health",
+      "mustBe200": true,
+      "status": 200,
+      "bytes": 86,
+      "expected": true,
+      "verdict": "可访问（200）"
+    }
+  ],
+  "dutyUiChecks": [
+    {
+      "name": "值班账号登录 /duty/",
+      "pass": true,
+      "detail": "总部在线 · duty"
+    },
+    {
+      "name": "总部值班台浏览器定位 R1 报错",
+      "pass": true,
+      "detail": "界面定位 src/releases/r1/hours.ts:16:10（产物帧 hours-BzywsOJ-.js）；期望 src/releases/r1/hours.ts:16"
+    },
+    {
+      "name": "总部值班台浏览器定位 R2 报错",
+      "pass": true,
+      "detail": "界面定位 src/releases/r2/hours.ts:15:10（产物帧 hours-ByceMnIT.js）；期望 src/releases/r2/hours.ts:15"
+    },
+    {
+      "name": "值班台验收记录页渲染结论",
+      "pass": true,
+      "detail": "ACCEPTANCE_PASS · 两个发行版全部入口流程通过"
+    }
+  ],
+  "packUiChecks": [
+    {
+      "name": "离线包模式识别（无总部连接）",
+      "pass": true,
+      "detail": "离线维护包 · R1"
+    },
+    {
+      "name": "柜台单版资料独立定位 R1 报错",
+      "pass": true,
+      "detail": "界面定位 src/releases/r1/hours.ts:16:10（产物帧 hours-BzywsOJ-.js）；期望 src/releases/r1/hours.ts:16"
+    },
+    {
+      "name": "R1 离线包拒绝跨版 R2 工单（不指向无关文件）",
+      "pass": true,
+      "detail": "⚠ 版次不匹配：报错属于 R2，当前维护资料是 R1；请领用 R2 版维护包后再查。"
+    }
+  ],
+  "securityScan": {
+    "mapFilesInSite": [],
+    "sourceMappingUrlRefs": [],
+    "internalSourceLikeFiles": [],
+    "publicInternalSourceBytes": 0,
+    "publicDebugMapBytes": 0
+  },
+  "leakChecksPass": true,
+  "coreOverallPass": true,
+  "dutyUiPass": true,
+  "packUiPass": true,
+  "overallPass": true,
+  "finishedAt": "2026-12-10T18:46:38.111Z"
+}

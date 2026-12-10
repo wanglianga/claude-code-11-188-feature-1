@@ -1,0 +1,342 @@
+{
+  "generatedAt": "2026-12-10T18:48:21.656Z",
+  "definitions": {
+    "singleEditionPack": "柜台从总部领走的某一版离线维护包目录字节（maps+源码快照+值班台+工具+工单）",
+    "hqTotal": "总部 maintenance/ 下 R1 与 R2 两版维护资料留存总量",
+    "refetch": "旧版 R1 更正一个网点后，柜台为恢复该版查错所须重新领用的变更文件字节合计"
+  },
+  "packs": [
+    {
+      "release": "R1",
+      "packDir": "packs/repair-maintenance-R1",
+      "packDirBytes": 1399706,
+      "fileCount": 41,
+      "packTarBytes": 336864,
+      "materialBytes": 1368289,
+      "categories": [
+        {
+          "role": "调试映射 · 应用入口 + 两版共有查询模块（catalog/query.ts 已打包在内）",
+          "bytes": 912414,
+          "count": 1,
+          "note": "src/App.tsx"
+        },
+        {
+          "role": "值班台离线界面（React 构建）",
+          "bytes": 244389,
+          "count": 3,
+          "note": ""
+        },
+        {
+          "role": "本版二维码生成模块源码",
+          "bytes": 105656,
+          "count": 3,
+          "note": ""
+        },
+        {
+          "role": "值班台/查错核心源码快照",
+          "bytes": 44974,
+          "count": 5,
+          "note": ""
+        },
+        {
+          "role": "验收/计量记录（随包留存）",
+          "bytes": 31417,
+          "count": 4,
+          "note": ""
+        },
+        {
+          "role": "其他包内文件",
+          "bytes": 20489,
+          "count": 5,
+          "note": ""
+        },
+        {
+          "role": "应用入口与样式源码快照",
+          "bytes": 19552,
+          "count": 6,
+          "note": ""
+        },
+        {
+          "role": "两版共有查询模块源码",
+          "bytes": 4131,
+          "count": 1,
+          "note": "版次识别/路由/二维码/回执"
+        },
+        {
+          "role": "校验和清单",
+          "bytes": 3520,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "离线启动工具（零依赖 Node）",
+          "bytes": 2313,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "数据快照（主营业表/更正定义）",
+          "bytes": 1945,
+          "count": 2,
+          "note": ""
+        },
+        {
+          "role": "离线查错说明",
+          "bytes": 1810,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "调试映射 · R1 专属营业表（版次差异所在）",
+          "bytes": 1712,
+          "count": 1,
+          "note": "src/releases/r1/hours.ts"
+        },
+        {
+          "role": "R1 专属营业表数据",
+          "bytes": 1288,
+          "count": 2,
+          "note": ""
+        },
+        {
+          "role": "R1 专属营业表源码",
+          "bytes": 1217,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "本版真实报错工单",
+          "bytes": 1001,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "两版共有网点资料",
+          "bytes": 787,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "调试映射 · 两版共有的柜台打印模块",
+          "bytes": 687,
+          "count": 1,
+          "note": "src/print/hours.ts"
+        },
+        {
+          "role": "两版共有柜台打印模块源码",
+          "bytes": 404,
+          "count": 1,
+          "note": ""
+        }
+      ],
+      "sharedQuerySourceBytes": 4131,
+      "editionHoursThrowLine": 16
+    },
+    {
+      "release": "R2",
+      "packDir": "packs/repair-maintenance-R2",
+      "packDirBytes": 1421421,
+      "fileCount": 39,
+      "packTarBytes": 338922,
+      "materialBytes": 1392818,
+      "categories": [
+        {
+          "role": "调试映射 · 应用入口 + 两版共有查询模块（catalog/query.ts 已打包在内）",
+          "bytes": 938785,
+          "count": 1,
+          "note": "src/App.tsx"
+        },
+        {
+          "role": "值班台离线界面（React 构建）",
+          "bytes": 244389,
+          "count": 3,
+          "note": ""
+        },
+        {
+          "role": "本版二维码生成模块源码",
+          "bytes": 105656,
+          "count": 3,
+          "note": ""
+        },
+        {
+          "role": "值班台/查错核心源码快照",
+          "bytes": 44974,
+          "count": 5,
+          "note": ""
+        },
+        {
+          "role": "验收/计量记录（随包留存）",
+          "bytes": 28603,
+          "count": 3,
+          "note": ""
+        },
+        {
+          "role": "应用入口与样式源码快照",
+          "bytes": 19658,
+          "count": 6,
+          "note": ""
+        },
+        {
+          "role": "其他包内文件",
+          "bytes": 18946,
+          "count": 4,
+          "note": ""
+        },
+        {
+          "role": "两版共有查询模块源码",
+          "bytes": 4131,
+          "count": 1,
+          "note": "版次识别/路由/二维码/回执"
+        },
+        {
+          "role": "校验和清单",
+          "bytes": 3344,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "离线启动工具（零依赖 Node）",
+          "bytes": 2313,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "数据快照（主营业表/更正定义）",
+          "bytes": 1945,
+          "count": 2,
+          "note": ""
+        },
+        {
+          "role": "离线查错说明",
+          "bytes": 1810,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "调试映射 · R2 专属营业表（版次差异所在）",
+          "bytes": 1605,
+          "count": 1,
+          "note": "src/releases/r2/hours.ts"
+        },
+        {
+          "role": "R2 专属营业表数据",
+          "bytes": 1288,
+          "count": 2,
+          "note": ""
+        },
+        {
+          "role": "R2 专属营业表源码",
+          "bytes": 1111,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "本版真实报错工单",
+          "bytes": 985,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "两版共有网点资料",
+          "bytes": 787,
+          "count": 1,
+          "note": ""
+        },
+        {
+          "role": "调试映射 · 两版共有的柜台打印模块",
+          "bytes": 687,
+          "count": 1,
+          "note": "src/print/hours.ts"
+        },
+        {
+          "role": "两版共有柜台打印模块源码",
+          "bytes": 404,
+          "count": 1,
+          "note": ""
+        }
+      ],
+      "sharedQuerySourceBytes": 4131,
+      "editionHoursThrowLine": 15
+    }
+  ],
+  "hq": {
+    "maintenanceRoot": "maintenance/",
+    "totalBytes": 2227315,
+    "totalFileCount": 56,
+    "R1Bytes": 1100525,
+    "R1FileCount": 28,
+    "R2Bytes": 1126790,
+    "R2FileCount": 28,
+    "twoTarGzTotalBytes": 675786
+  },
+  "sharedModules": {
+    "queryModule": {
+      "path": "src/catalog/query.ts",
+      "bytes": 4131,
+      "note": "两版构建共用同一份查询模块源码"
+    },
+    "outletsData": {
+      "path": "data/outlets.json",
+      "bytes": 787
+    },
+    "r1HoursSource": {
+      "path": "src/releases/r1/hours.ts",
+      "bytes": 1217
+    },
+    "r2HoursSource": {
+      "path": "src/releases/r2/hours.ts",
+      "bytes": 1111
+    },
+    "r1TableData": {
+      "path": "data/generated/edition-hours-r1.json",
+      "bytes": 671
+    },
+    "r2TableData": {
+      "path": "data/generated/edition-hours-r2.json",
+      "bytes": 617
+    }
+  },
+  "correction": {
+    "ticket": "R1-CORR-2026-1210-01",
+    "release": "R1",
+    "outletId": "qingshi",
+    "refetchTotalBytes": 915101,
+    "refetchFileCount": 4,
+    "refetchFiles": [
+      {
+        "path": "repair-maintenance-R1/maps/hours-C70UbCM7.js.map",
+        "bytes": 1715,
+        "sha256": "7187520d5b51557799c62677375631a5de5194288fddd292951b706caaebe79a",
+        "reason": "R1 营业表数据更正后，专属营业表 chunk 哈希与 sourcemap 重新生成（含更正后的 sourcesContent）"
+      },
+      {
+        "path": "repair-maintenance-R1/maps/index-Bl88wtuT.js.map",
+        "bytes": 912456,
+        "sha256": "6e686d136f68c299db505570b2113bca308a4d511b3768b08bbdb9c05537051c",
+        "reason": "R1 入口 chunk 因引用新营业表 chunk 哈希而更名，其 sourcemap 须以新文件名提供，供新报错堆栈映射 App 帧"
+      },
+      {
+        "path": "repair-maintenance-R1/data/generated/edition-hours-r1.json",
+        "bytes": 671,
+        "sha256": "60a4fd44a2cddb5b12b77316cc9b09ebe0bed2d03fbcdbfd8e6b8504df8d92dd",
+        "reason": "更正后的 R1 专属营业表数据（青石桥网点工作日时间）"
+      },
+      {
+        "path": "repair-maintenance-R1/pack-manifest.update.json",
+        "bytes": 259,
+        "sha256": "9a5a1a5fddd8d1889eec7dc730707480d50f7b1d24f0ac4dbb439dde2448b1ab",
+        "reason": "版次清单更新说明（新映射与旧映射并存的索引方式）"
+      }
+    ],
+    "r2Unaffected": {
+      "pass": true,
+      "treeUnchanged": true,
+      "lookup": "src/releases/r2/hours.ts:15",
+      "detail": "演练前后 maintenance/R2 与 packs/repair-maintenance-R2 文件 SHA-256 清单完全一致；R2 原工单仍定位 src/releases/r2/hours.ts:15"
+    }
+  },
+  "relationships": {
+    "note": "两版包各自内含一份共有查询模块的源码与 app-index 映射（离线自包含所需）；但权威源码只有 src/catalog/query.ts 一份。R1 更正只改变 R1 营业表 chunk 及其引用它的 R1 入口 chunk/map，R2 包与 R2 工单定位不受影响。",
+    "r1PackVsR2PackDifference": -21715
+  }
+}

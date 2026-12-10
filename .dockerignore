@@ -1,0 +1,8 @@
+node_modules/
+.git/
+.work/
+.claude/
+.task-fixture/
+*.log
+npm-debug.log*
+.DS_Store

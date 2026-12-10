@@ -1,0 +1,17 @@
+{
+  "builtAt": "2026-12-10T18:44:50.126Z",
+  "packs": [
+    {
+      "release": "R1",
+      "fileCount": 32,
+      "totalBytes": 1348036,
+      "throwLine": 16
+    },
+    {
+      "release": "R2",
+      "fileCount": 32,
+      "totalBytes": 1374317,
+      "throwLine": 15
+    }
+  ]
+}

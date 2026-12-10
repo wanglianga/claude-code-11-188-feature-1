@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-10T18:48:00.362Z",
+  "siteDir": "site",
+  "layout": [
+    {
+      "release": "R1",
+      "target": "R1",
+      "entry": "/R1/",
+      "role": "旧二维码印出版入口"
+    }
+  ],
+  "releases": {
+    "R1": {
+      "buildDir": ".build/R1",
+      "mapFiles": [
+        {
+          "path": "assets/hours-BCzLuDYx.js.map",
+          "bytes": 687
+        },
+        {
+          "path": "assets/hours-BzywsOJ-.js.map",
+          "bytes": 1712
+        },
+        {
+          "path": "assets/index-1xexiUjG.js.map",
+          "bytes": 912414
+        }
+      ],
+      "publicBuildBytes": 217088,
+      "expectedHours": {
+        "songqiao": "周一至周五 09:00–17:00",
+        "hekou": "周一至周五 08:30–17:30",
+        "qingshi": "周一至周五 09:00–16:30",
+        "donggang": "周一至周五 10:00–18:00"
+      },
+      "entries": [
+        {
+          "target": "R1",
+          "entry": "/R1/",
+          "role": "旧二维码印出版入口"
+        }
+      ]
+    },
+    "R2": {
+      "buildDir": ".build/R2",
+      "mapFiles": [
+        {
+          "path": "assets/hours-BCzLuDYx.js.map",
+          "bytes": 687
+        },
+        {
+          "path": "assets/hours-ByceMnIT.js.map",
+          "bytes": 1605
+        },
+        {
+          "path": "assets/index-DK8Hk7qm.js.map",
+          "bytes": 938785
+        }
+      ],
+      "publicBuildBytes": 241812,
+      "expectedHours": {
+        "songqiao": "周一至周五 10:00–18:00",
+        "hekou": "周一至周五 08:30–17:30",
+        "qingshi": "周一至周五 09:00–16:30",
+        "donggang": "周一至周五 10:00–18:00"
+      },
+      "entries": []
+    }
+  },
+  "securityScan": {
+    "mapFilesInSite": [],
+    "sourceMappingUrlRefs": [],
+    "internalSourceLikeFiles": [],
+    "publicInternalSourceBytes": 0,
+    "publicDebugMapBytes": 0
+  },
+  "siteTotalBytes": 985362,
+  "siteFileCount": 44
+}

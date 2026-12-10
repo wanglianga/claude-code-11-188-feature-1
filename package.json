@@ -1,0 +1,45 @@
+{
+  "name": "repair-directory",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "维修网点目录：React + TypeScript + Vite 双版静态发布、值班发布验收与离线查错",
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "dev:duty": "vite --config duty.vite.config.ts --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "qr": "node scripts/qr.mjs",
+    "build:releases": "node scripts/build-releases.mjs",
+    "build:r1": "node scripts/build-releases.mjs --only R1",
+    "build:r2": "node scripts/build-releases.mjs --only R2",
+    "build:duty": "vite build --config duty.vite.config.ts",
+    "deploy:site": "node scripts/deploy-site.mjs",
+    "build:packs": "node scripts/build-packs.mjs",
+    "build:all": "node scripts/build-all.mjs",
+    "start": "node scripts/server.mjs",
+    "accept": "node scripts/acceptance.mjs",
+    "measure": "node scripts/measure.mjs",
+    "correct-r1": "node scripts/correct-r1.mjs",
+    "shift-drill": "node scripts/shift-drill.mjs",
+    "finalize-packs": "node scripts/finalize-packs.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "serve:pack": "node scripts/serve-pack.mjs"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "source-map": "0.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.1.16",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "4.4.1",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "6.3.5"
+  }
+}

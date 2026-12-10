@@ -1,0 +1,40 @@
+services:
+  # 一键启动：公开维修网点目录（R1 旧二维码版 + R2 当前版）与值班台
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: repair-directory:1.0.0
+    container_name: repair-directory-app
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      # 值班台测试账号（README 已列明；生产请通过环境变量覆盖）
+      DUTY_USER: "duty"
+      DUTY_PASS: "duty123"
+    restart: unless-stopped
+
+  # 可选：在容器内对 app 服务执行发布验收（真实 Chromium 遍历全部入口 + 报错定位 + UI）
+  acceptance:
+    image: repair-directory:1.0.0
+    build:
+      context: .
+    profiles: ["acceptance"]
+    depends_on:
+      app:
+        condition: service_started
+    environment:
+      ACCEPT_BASE_URL: "http://app:8080"
+    command: ["node", "scripts/acceptance.mjs", "--base", "http://app:8080"]
+
+  # 可选：容器内跑完整 verify 流水线（重新构建 + 验收 + 更正演练 + 班次 + 计量 + 打包 + UI）
+  verify:
+    image: repair-directory:1.0.0
+    build:
+      context: .
+    profiles: ["verify"]
+    environment:
+      VERIFY_PORT: "8137"
+    command: ["npm", "run", "verify"]

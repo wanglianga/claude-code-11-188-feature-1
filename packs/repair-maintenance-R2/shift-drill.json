@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-10T18:45:27.882Z",
+  "note": "工单均为验收时真实 Chromium 报错捕获；定位使用各版维护包 sourcemap，全程离线解析。",
+  "schedules": [
+    {
+      "id": "continuous-R1",
+      "name": "连续同版班次（R1 工单 ×3，仅用 R1 单版维护包）",
+      "tickets": [
+        {
+          "release": "R1"
+        },
+        {
+          "release": "R1"
+        },
+        {
+          "release": "R1"
+        }
+      ],
+      "results": [
+        {
+          "release": "R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "chunk": "hours-BzywsOJ-.js"
+        },
+        {
+          "release": "R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "chunk": "hours-BzywsOJ-.js"
+        },
+        {
+          "release": "R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "chunk": "hours-BzywsOJ-.js"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "interleaved-R1-R2",
+      "name": "两版交错班次（R1→R2→R1→R2，总部留存两版资料）",
+      "tickets": [
+        {
+          "release": "R1"
+        },
+        {
+          "release": "R2"
+        },
+        {
+          "release": "R1"
+        },
+        {
+          "release": "R2"
+        }
+      ],
+      "results": [
+        {
+          "release": "R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "chunk": "hours-BzywsOJ-.js"
+        },
+        {
+          "release": "R2",
+          "location": "src/releases/r2/hours.ts:15",
+          "pass": true,
+          "chunk": "hours-ByceMnIT.js"
+        },
+        {
+          "release": "R1",
+          "location": "src/releases/r1/hours.ts:16",
+          "pass": true,
+          "chunk": "hours-BzywsOJ-.js"
+        },
+        {
+          "release": "R2",
+          "location": "src/releases/r2/hours.ts:15",
+          "pass": true,
+          "chunk": "hours-ByceMnIT.js"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "continuous-R2",
+      "name": "连续同版班次（R2 工单 ×2，仅用 R2 单版维护包）",
+      "tickets": [
+        {
+          "release": "R2"
+        },
+        {
+          "release": "R2"
+        }
+      ],
+      "results": [
+        {
+          "release": "R2",
+          "location": "src/releases/r2/hours.ts:15",
+          "pass": true,
+          "chunk": "hours-ByceMnIT.js"
+        },
+        {
+          "release": "R2",
+          "location": "src/releases/r2/hours.ts:15",
+          "pass": true,
+          "chunk": "hours-ByceMnIT.js"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "overallPass": true
+}

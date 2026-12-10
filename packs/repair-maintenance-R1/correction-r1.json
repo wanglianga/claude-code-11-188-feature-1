@@ -1,0 +1,63 @@
+{
+  "ticket": "R1-CORR-2026-1210-01",
+  "release": "R1",
+  "outletId": "qingshi",
+  "outletName": "青石桥维修网点",
+  "field": "stores.qingshi.weekday",
+  "from": "周一至周五 09:00–16:30",
+  "to": "周一至周五 09:00–17:00",
+  "reason": "青石桥网点冬季接单时间延长半小时，仅更正旧版 R1 营业表中的一个网点；R2 与其他网点不动。",
+  "note": "该更正由 scripts/correct-r1.mjs 在隔离暂存区构建补丁版并生成柜台重领清单，不改动线上 R1 印出版冻结内容。",
+  "generatedAt": "2026-12-10T18:45:26.502Z",
+  "refetchTotalBytes": 915101,
+  "refetchFileCount": 4,
+  "refetchFiles": [
+    {
+      "path": "repair-maintenance-R1/maps/hours-C70UbCM7.js.map",
+      "bytes": 1715,
+      "sha256": "7187520d5b51557799c62677375631a5de5194288fddd292951b706caaebe79a",
+      "reason": "R1 营业表数据更正后，专属营业表 chunk 哈希与 sourcemap 重新生成（含更正后的 sourcesContent）"
+    },
+    {
+      "path": "repair-maintenance-R1/maps/index-Bl88wtuT.js.map",
+      "bytes": 912456,
+      "sha256": "6e686d136f68c299db505570b2113bca308a4d511b3768b08bbdb9c05537051c",
+      "reason": "R1 入口 chunk 因引用新营业表 chunk 哈希而更名，其 sourcemap 须以新文件名提供，供新报错堆栈映射 App 帧"
+    },
+    {
+      "path": "repair-maintenance-R1/data/generated/edition-hours-r1.json",
+      "bytes": 671,
+      "sha256": "60a4fd44a2cddb5b12b77316cc9b09ebe0bed2d03fbcdbfd8e6b8504df8d92dd",
+      "reason": "更正后的 R1 专属营业表数据（青石桥网点工作日时间）"
+    },
+    {
+      "path": "repair-maintenance-R1/pack-manifest.update.json",
+      "bytes": 259,
+      "sha256": "9a5a1a5fddd8d1889eec7dc730707480d50f7b1d24f0ac4dbb439dde2448b1ab",
+      "reason": "版次清单更新说明（新映射与旧映射并存的索引方式）"
+    }
+  ],
+  "supersededBaselineMaps": [
+    "hours-BzywsOJ-.js.map",
+    "index-1xexiUjG.js.map"
+  ],
+  "originalR1TicketStillResolves": {
+    "pass": true,
+    "location": "src/releases/r1/hours.ts:16"
+  },
+  "patchedBuildError": {
+    "pass": true,
+    "detail": "补丁版真实报错 Error: [R1] Directory schedule unavailable for outlet qingshi；更新包定位 src/releases/r1/hours.ts:16；top chunk hours-C70UbCM7.js"
+  },
+  "r2Unaffected": {
+    "pass": true,
+    "treeUnchanged": true,
+    "lookup": "src/releases/r2/hours.ts:15",
+    "detail": "演练前后 maintenance/R2 与 packs/repair-maintenance-R2 文件 SHA-256 清单完全一致；R2 原工单仍定位 src/releases/r2/hours.ts:15"
+  },
+  "artifacts": {
+    "refetchManifest": "corrections/R1-qingshi/refetch-manifest.json",
+    "refetchGuide": "corrections/R1-qingshi/REFETCH.md",
+    "updatedPackForVerification": "corrections/R1-qingshi/updated-pack-R1/"
+  }
+}
