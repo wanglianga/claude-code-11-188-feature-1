@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-10T20:48:25.173Z",
+  "note": "发布状态注册表：published=已发布；candidate=候选/未发布。候选版不得标为已发布。",
+  "releases": {
+    "R1": {
+      "release": "R1",
+      "status": "published",
+      "role": "旧版（柜台印出版次，旧二维码仍在使用）",
+      "entries": [
+        "/R1/"
+      ],
+      "publishedAt": null,
+      "hours": {
+        "songqiao": {
+          "weekday": "周一至周五 09:00–17:00",
+          "weekend": "周六 09:00–12:00"
+        },
+        "hekou": {
+          "weekday": "周一至周五 08:30–17:30",
+          "weekend": "周六 09:00–11:30"
+        },
+        "qingshi": {
+          "weekday": "周一至周五 09:00–16:30",
+          "weekend": "周日 09:00–12:00"
+        },
+        "donggang": {
+          "weekday": "周一至周五 10:00–18:00",
+          "weekend": "周六 10:00–15:00"
+        }
+      }
+    },
+    "R2": {
+      "release": "R2",
+      "status": "published",
+      "role": "现行目录（根路径与目录前缀）",
+      "entries": [
+        "/",
+        "/directory/",
+        "/R2/"
+      ],
+      "publishedAt": null,
+      "hours": {
+        "songqiao": {
+          "weekday": "周一至周五 10:00–18:00",
+          "weekend": "周六 10:00–16:00"
+        },
+        "hekou": {
+          "weekday": "周一至周五 08:30–17:30",
+          "weekend": "周六 09:00–11:30"
+        },
+        "qingshi": {
+          "weekday": "周一至周五 09:00–16:30",
+          "weekend": "周日 09:00–12:00"
+        },
+        "donggang": {
+          "weekday": "周一至周五 10:00–18:00",
+          "weekend": "周六 10:00–15:00"
+        }
+      }
+    },
+    "R3": {
+      "release": "R3",
+      "status": "candidate",
+      "role": "候选版（仅改松桥营业时间）",
+      "entries": [],
+      "stagingEntries": [
+        "/candidate/"
+      ],
+      "publishedAt": null,
+      "hours": {
+        "songqiao": {
+          "weekday": "周一至周五 08:00–16:00",
+          "weekend": "周六 08:00–12:00"
+        },
+        "hekou": {
+          "weekday": "周一至周五 08:30–17:30",
+          "weekend": "周六 09:00–11:30"
+        },
+        "qingshi": {
+          "weekday": "周一至周五 09:00–16:30",
+          "weekend": "周日 09:00–12:00"
+        },
+        "donggang": {
+          "weekday": "周一至周五 10:00–18:00",
+          "weekend": "周六 10:00–15:00"
+        }
+      },
+      "note": "候选版：首页可先可见，营业表到齐且交接完成后才允许发布；未发布前不得标为已发布。"
+    }
+  }
+}

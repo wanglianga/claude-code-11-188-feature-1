@@ -4,7 +4,7 @@
 export interface QrCodeArtifact {
   key: string;
   release: "R1";
-  entryKind: "root" | "directory" | "R1" | "R2";
+  entryKind: "root" | "directory" | "R1" | "R2" | "R3" | "candidate";
   outletId: string | null;
   payload: string;
   svgDataUrl: string;

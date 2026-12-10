@@ -1,6 +1,6 @@
 {
   "origin": "https://directory.example",
-  "generatedAt": "2026-12-10T18:47:55.444Z",
+  "generatedAt": "2026-12-10T20:48:14.421Z",
   "note": "path 为站点内路径（含哈希路由）；本地验收时与 ACCEPT_BASE_URL 拼接。",
   "codes": [
     {
@@ -142,6 +142,76 @@
       "entryKind": "R2",
       "outletId": null,
       "payload": "https://directory.example/R2/"
+    },
+    {
+      "key": "R3:candidate:songqiao",
+      "release": "R3",
+      "entryKind": "candidate",
+      "outletId": "songqiao",
+      "payload": "https://directory.example/candidate/#/store/songqiao"
+    },
+    {
+      "key": "R3:candidate:hekou",
+      "release": "R3",
+      "entryKind": "candidate",
+      "outletId": "hekou",
+      "payload": "https://directory.example/candidate/#/store/hekou"
+    },
+    {
+      "key": "R3:candidate:qingshi",
+      "release": "R3",
+      "entryKind": "candidate",
+      "outletId": "qingshi",
+      "payload": "https://directory.example/candidate/#/store/qingshi"
+    },
+    {
+      "key": "R3:candidate:donggang",
+      "release": "R3",
+      "entryKind": "candidate",
+      "outletId": "donggang",
+      "payload": "https://directory.example/candidate/#/store/donggang"
+    },
+    {
+      "key": "R3:candidate:root",
+      "release": "R3",
+      "entryKind": "candidate",
+      "outletId": null,
+      "payload": "https://directory.example/candidate/"
+    },
+    {
+      "key": "R3:R3:songqiao",
+      "release": "R3",
+      "entryKind": "R3",
+      "outletId": "songqiao",
+      "payload": "https://directory.example/R3/#/store/songqiao"
+    },
+    {
+      "key": "R3:R3:hekou",
+      "release": "R3",
+      "entryKind": "R3",
+      "outletId": "hekou",
+      "payload": "https://directory.example/R3/#/store/hekou"
+    },
+    {
+      "key": "R3:R3:qingshi",
+      "release": "R3",
+      "entryKind": "R3",
+      "outletId": "qingshi",
+      "payload": "https://directory.example/R3/#/store/qingshi"
+    },
+    {
+      "key": "R3:R3:donggang",
+      "release": "R3",
+      "entryKind": "R3",
+      "outletId": "donggang",
+      "payload": "https://directory.example/R3/#/store/donggang"
+    },
+    {
+      "key": "R3:R3:root",
+      "release": "R3",
+      "entryKind": "R3",
+      "outletId": null,
+      "payload": "https://directory.example/R3/"
     }
   ],
   "entries": {
@@ -328,18 +398,115 @@
         "payload": "https://directory.example/R2/",
         "kind": "public-entry"
       }
+    ],
+    "R3": [
+      {
+        "id": "r3-candidate-songqiao",
+        "release": "R3",
+        "entryKind": "candidate",
+        "outletId": "songqiao",
+        "path": "/candidate/#/store/songqiao",
+        "payload": "https://directory.example/candidate/#/store/songqiao",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-candidate-hekou",
+        "release": "R3",
+        "entryKind": "candidate",
+        "outletId": "hekou",
+        "path": "/candidate/#/store/hekou",
+        "payload": "https://directory.example/candidate/#/store/hekou",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-candidate-qingshi",
+        "release": "R3",
+        "entryKind": "candidate",
+        "outletId": "qingshi",
+        "path": "/candidate/#/store/qingshi",
+        "payload": "https://directory.example/candidate/#/store/qingshi",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-candidate-donggang",
+        "release": "R3",
+        "entryKind": "candidate",
+        "outletId": "donggang",
+        "path": "/candidate/#/store/donggang",
+        "payload": "https://directory.example/candidate/#/store/donggang",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-candidate-root",
+        "release": "R3",
+        "entryKind": "candidate",
+        "outletId": null,
+        "path": "/candidate/",
+        "payload": "https://directory.example/candidate/",
+        "kind": "public-entry"
+      },
+      {
+        "id": "r3-R3-songqiao",
+        "release": "R3",
+        "entryKind": "R3",
+        "outletId": "songqiao",
+        "path": "/R3/#/store/songqiao",
+        "payload": "https://directory.example/R3/#/store/songqiao",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-R3-hekou",
+        "release": "R3",
+        "entryKind": "R3",
+        "outletId": "hekou",
+        "path": "/R3/#/store/hekou",
+        "payload": "https://directory.example/R3/#/store/hekou",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-R3-qingshi",
+        "release": "R3",
+        "entryKind": "R3",
+        "outletId": "qingshi",
+        "path": "/R3/#/store/qingshi",
+        "payload": "https://directory.example/R3/#/store/qingshi",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-R3-donggang",
+        "release": "R3",
+        "entryKind": "R3",
+        "outletId": "donggang",
+        "path": "/R3/#/store/donggang",
+        "payload": "https://directory.example/R3/#/store/donggang",
+        "kind": "qr-deep"
+      },
+      {
+        "id": "r3-R3-root",
+        "release": "R3",
+        "entryKind": "R3",
+        "outletId": null,
+        "path": "/R3/",
+        "payload": "https://directory.example/R3/",
+        "kind": "public-entry"
+      }
     ]
   },
   "files": [
     {
       "path": "src/generated/qr-codes-r1.ts",
-      "bytes": 13908,
-      "sha256": "cb15bd088111dd01c8d791c9fb743a698141beda2e02ba33cc43b288004723cc"
+      "bytes": 13929,
+      "sha256": "0ff4293881eedf62a76363b8c6c01fe9677c86baaada99017e7dea802f969e86"
     },
     {
       "path": "src/generated/qr-codes-r2.ts",
-      "bytes": 39202,
-      "sha256": "486ada127aa8f68e439df5aa01eefcc8db4f278b27f21622693cbe461e964114"
+      "bytes": 39223,
+      "sha256": "d4060a86a6ea54b93a8c77f6e835f62471304a7aa490540b9d6e382791ec139c"
+    },
+    {
+      "path": "src/generated/qr-codes-r3.ts",
+      "bytes": 28185,
+      "sha256": "29e034d77b4303880479c047b71b64994675fe61a05410d832dd4c7d81eb2466"
     },
     {
       "path": "dispatch/R1/badge.png",

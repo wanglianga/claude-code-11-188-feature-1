@@ -29,6 +29,19 @@ services:
       ACCEPT_BASE_URL: "http://app:8080"
     command: ["node", "scripts/acceptance.mjs", "--base", "http://app:8080"]
 
+  # 可选：在容器内执行三版中断/续传发布验收（复位→暂停点 A→暂停点 B→交接→续传发布）
+  resume:
+    image: repair-directory:1.0.0
+    build:
+      context: .
+    profiles: ["acceptance"]
+    depends_on:
+      app:
+        condition: service_started
+    environment:
+      ACCEPT_BASE_URL: "http://app:8080"
+    command: ["node", "scripts/resume-acceptance.mjs", "--base", "http://app:8080"]
+
   # 可选：容器内跑完整 verify 流水线（重新构建 + 验收 + 更正演练 + 班次 + 计量 + 打包 + UI）
   verify:
     image: repair-directory:1.0.0

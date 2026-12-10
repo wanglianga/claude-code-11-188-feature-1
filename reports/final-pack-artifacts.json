@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-10T18:51:35.307Z",
+  "generatedAt": "2026-12-10T20:50:06.258Z",
   "artifacts": [
     {
       "release": "R1",
       "packDir": "packs/repair-maintenance-R1",
-      "fileCount": 41,
-      "dirBytes": 1400120,
+      "fileCount": 44,
+      "dirBytes": 1459049,
       "tarPath": "packs/repair-maintenance-R1.tar.gz",
-      "tarBytes": 336992
+      "tarBytes": 348288
     },
     {
       "release": "R2",
       "packDir": "packs/repair-maintenance-R2",
-      "fileCount": 39,
-      "dirBytes": 1421835,
+      "fileCount": 42,
+      "dirBytes": 1480762,
       "tarPath": "packs/repair-maintenance-R2.tar.gz",
-      "tarBytes": 339053
+      "tarBytes": 350122
     }
   ]
 }

@@ -19,6 +19,8 @@
     "build:all": "node scripts/build-all.mjs",
     "start": "node scripts/server.mjs",
     "accept": "node scripts/acceptance.mjs",
+    "accept:resume": "node scripts/resume-acceptance.mjs",
+    "gate": "node scripts/publish-gate.mjs",
     "measure": "node scripts/measure.mjs",
     "correct-r1": "node scripts/correct-r1.mjs",
     "shift-drill": "node scripts/shift-drill.mjs",

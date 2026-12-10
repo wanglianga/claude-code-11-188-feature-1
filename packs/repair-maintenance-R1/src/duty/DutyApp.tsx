@@ -28,7 +28,7 @@ type Mode =
   | { kind: "hq"; authenticated: boolean; user: string | null }
   | { kind: "pack"; manifest: PackManifest };
 
-type Tab = "lookup" | "acceptance" | "materials";
+type Tab = "lookup" | "acceptance" | "materials" | "publish";
 
 async function fetchJson(url: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: any }> {
   try {
@@ -83,6 +83,15 @@ export function DutyApp() {
   }>({});
   const [runningAccept, setRunningAccept] = useState(false);
   const [acceptLog, setAcceptLog] = useState<string>("");
+
+  // 发布把关（中断/续传）状态
+  const [publication, setPublication] = useState<{
+    registry?: AnyRecord;
+    session?: AnyRecord;
+    handoff?: AnyRecord;
+  }>({});
+  const [gateBusy, setGateBusy] = useState<string | null>(null);
+  const [gateLog, setGateLog] = useState<string>("");
 
   // 识别运行模式：包根目录存在 pack-manifest.json => 单版离线包；否则为总部 /duty/。
   useEffect(() => {
@@ -158,9 +167,17 @@ export function DutyApp() {
     }
   }, [mode]);
 
+  const loadPublication = useCallback(async () => {
+    if (mode.kind === "hq" && mode.authenticated) {
+      const res = await fetchJson("/api/publication");
+      if (res.ok) setPublication(res.data ?? {});
+    }
+  }, [mode]);
+
   useEffect(() => {
     if (tab === "acceptance" || tab === "materials") void loadState();
-  }, [tab, loadState]);
+    if (tab === "publish") void loadPublication();
+  }, [tab, loadState, loadPublication]);
 
   async function doLogin(event: FormEvent) {
     event.preventDefault();
@@ -223,6 +240,24 @@ export function DutyApp() {
       setLookupError(String((error as Error)?.stack ?? error));
     } finally {
       setLooking(false);
+    }
+  }
+
+  async function runGate(action: string) {
+    setGateBusy(action);
+    setGateLog(`发布把关：${action} 执行中…`);
+    const res = await fetchJson("/api/gate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action }),
+    });
+    setGateBusy(null);
+    if (res.ok) {
+      setPublication({ registry: res.data.registry, session: res.data.session, handoff: res.data.handoff });
+      setGateLog(res.data.log ? String(res.data.log).slice(-4000) : `发布把关 ${action} 完成。`);
+      setTab("publish");
+    } else {
+      setGateLog(`发布把关 ${action} 失败：${res.data?.error ?? res.status}\n${res.data?.log ?? ""}`.slice(-4000));
     }
   }
 
@@ -305,6 +340,9 @@ export function DutyApp() {
         </button>
         <button className={tab === "materials" ? "tab active" : "tab"} data-testid="tab-materials" onClick={() => setTab("materials")}>
           资料量与更正
+        </button>
+        <button className={tab === "publish" ? "tab active" : "tab"} data-testid="tab-publish" onClick={() => setTab("publish")}>
+          发布把关 / 交接续传
         </button>
       </nav>
 
@@ -437,6 +475,21 @@ export function DutyApp() {
         <section className="duty-panel">
           {!materials && <p className="empty">尚无资料计量报告，请先运行 npm run measure（或 npm run verify）。</p>}
           {materials && <MaterialsReport materials={materials} correction={state.correction} shift={state.shift} finalPack={state.finalPack} />}
+        </section>
+      )}
+
+      {tab === "publish" && (
+        <section className="duty-panel">
+          {mode.kind === "pack" && <p className="empty">发布把关仅在总部值班台可用（离线包内不驱动发布）。</p>}
+          {mode.kind === "hq" && (
+            <PublishGate
+              publication={publication}
+              busy={gateBusy}
+              log={gateLog}
+              onAction={(action) => void runGate(action)}
+              onRefresh={() => void loadPublication()}
+            />
+          )}
         </section>
       )}
 
@@ -630,6 +683,167 @@ function MaterialsReport({ materials, correction, shift, finalPack }: { material
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function fmtTime(value: unknown): string {
+  if (typeof value !== "string") return "—";
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString("zh-CN", { hour12: false });
+}
+
+function StatusPill({ status }: { status: string | undefined }) {
+  const s = status ?? "unknown";
+  const cls = s === "published" ? "pill pill-pass" : s === "candidate" ? "pill pill-warn" : "pill";
+  const label = s === "published" ? "已发布" : s === "candidate" ? "候选 · 未发布" : s;
+  return <span className={cls}>{label}</span>;
+}
+
+function PublishGate({
+  publication,
+  busy,
+  log,
+  onAction,
+  onRefresh,
+}: {
+  publication: { registry?: AnyRecord; session?: AnyRecord; handoff?: AnyRecord };
+  busy: string | null;
+  log: string;
+  onAction: (action: string) => void;
+  onRefresh: () => void;
+}) {
+  const registry = publication.registry ?? {};
+  const session = publication.session ?? {};
+  const handoff = publication.handoff ?? {};
+  const releases = registry.releases ?? {};
+  const phase = session.phase ?? "pre-candidate";
+  const pauses = session.pauses ?? [];
+  const passed = handoff.entries?.passed ?? [];
+  const needsCheck = handoff.entries?.needsCheck ?? [];
+  const publish = session.publish;
+
+  const phaseLabel: Record<string, string> = {
+    "pre-candidate": "候选发布前（R3 未发布）",
+    "pause-home": "暂停点 A · 只到齐首页",
+    "pause-hours": "暂停点 B · 营业表到齐、交接未完成",
+    handoff: "交接已生成（候选仍未发布）",
+    published: "已续传并发布 /R3/",
+    "publish-blocked": "发布把关未通过（候选保持未发布）",
+  };
+
+  return (
+    <div className="report publish-gate">
+      <div className="gate-head">
+        <h3>三版发布把关 · 中断/续传与交接</h3>
+        <span className="muted">R1 旧二维码仍在用 · R2 现行目录 · R3 只改一家营业时间（可暂停后继续）</span>
+      </div>
+
+      <div className="gate-phase" data-testid="gate-phase">
+        当前阶段：<strong>{phaseLabel[phase] ?? phase}</strong>
+      </div>
+
+      <div className="gate-cards">
+        {(["R1", "R2", "R3"] as const).map((id) => (
+          <div className="material-card" key={id} data-testid={`gate-release-${id}`}>
+            <h4>{id} {id === "R1" ? "旧二维码" : id === "R2" ? "现行版" : "候选版"}</h4>
+            <p>发布状态：<StatusPill status={releases[id]?.status} /></p>
+            <p className="muted">{releases[id]?.role}</p>
+            <p className="muted mono">
+              入口：{Array.isArray(releases[id]?.entries) && releases[id].entries.length ? releases[id].entries.join("、") : "（未发布）"}
+              {id === "R3" && releases.R3?.stagingEntries?.length ? `　候选暂存：${releases.R3.stagingEntries.join("、")}` : ""}
+            </p>
+            {id === "R3" && releases.R3?.publishedAt && <p className="muted">发布于 {fmtTime(releases.R3.publishedAt)}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div className="gate-actions">
+        <button className="duty-btn duty-btn-ghost" data-testid="gate-step-home" onClick={() => onAction("step-home")} disabled={Boolean(busy)}>
+          ① 投放到暂停点 A（只到齐首页）
+        </button>
+        <button className="duty-btn duty-btn-ghost" data-testid="gate-step-hours" onClick={() => onAction("step-hours")} disabled={Boolean(busy)}>
+          ② 续传到暂停点 B（营业表到齐、交接未完成）
+        </button>
+        <button className="duty-btn" data-testid="gate-handoff" onClick={() => onAction("handoff")} disabled={Boolean(busy)}>
+          ③ 生成交接验收
+        </button>
+        <button className="duty-btn duty-btn-primary" data-testid="gate-resume" onClick={() => onAction("resume")} disabled={Boolean(busy)}>
+          ④ 续传发布（交接 + 发布把关，晋升 /R3/）
+        </button>
+        <button className="duty-btn duty-btn-ghost" data-testid="gate-refresh" onClick={onRefresh} disabled={Boolean(busy)}>
+          刷新
+        </button>
+      </div>
+
+      {busy && <p className="muted">发布把关 {busy} 执行中…</p>}
+      {log && <pre className="accept-log" data-testid="gate-log">{log}</pre>}
+
+      <div className="gate-handoff">
+        <h4>交接验收：已通过入口 / 仍需核对入口</h4>
+        {passed.length === 0 && needsCheck.length === 0 && <p className="empty">尚未生成交接验收（点击“生成交接验收”或续传）。</p>}
+        {passed.length > 0 && (
+          <ul className="check-list" data-testid="handoff-passed">
+            {passed.map((e: AnyRecord, i: number) => (
+              <li key={i} className="check-ok">
+                ✅ 已通过 · <strong>{e.entry}</strong>：{e.detail}
+              </li>
+            ))}
+          </ul>
+        )}
+        {needsCheck.length > 0 && (
+          <ul className="check-list" data-testid="handoff-needs-check">
+            {needsCheck.map((e: AnyRecord, i: number) => (
+              <li key={i} className={e.state === "passed" ? "check-ok" : "row-fail"}>
+                {e.state === "passed" ? "✅" : "⏳ 仍需核对"} · <strong>{e.entry}</strong>：{e.detail}
+              </li>
+            ))}
+          </ul>
+        )}
+        {handoff.atPausePoint && <p className="muted">交接时为阶段 {handoff.atPausePoint}；候选状态 {handoff.candidateState}。</p>}
+      </div>
+
+      <div className="gate-pauses">
+        <h4>两次中断与恢复</h4>
+        <table className="entry-table">
+          <thead>
+            <tr><th>暂停点</th><th>时刻</th><th>候选首页</th><th>候选营业表</th><th>/R3/</th></tr>
+          </thead>
+          <tbody>
+            {pauses.length === 0 && (
+              <tr>
+                <td colSpan={5} className="muted">尚无暂停记录</td>
+              </tr>
+            )}
+            {pauses.map((p: AnyRecord, i: number) => (
+              <tr key={i}>
+                <td>{p.point} · {p.name}</td>
+                <td className="mono">{fmtTime(p.at)}</td>
+                <td>{p.candidateVisible ? "可见" : "—"}</td>
+                <td>{p.candidateHoursAvailable ? "可取" : "查不到接单时段"}</td>
+                <td>{p.r3Present ? "存在" : "未发布（404）"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {publish && (
+        <div className="gate-publish" data-testid="gate-publish-result">
+          <h4>续传后的新发布结论</h4>
+          <p className={publish.pass ? "check-ok" : "check-bad"} data-testid="gate-verdict">
+            {publish.pass ? "发布把关通过：/R3/ 已发布（候选暂存仍为未发布）" : "发布把关未通过：/R3/ 保持候选未发布"}
+          </p>
+          <ul className="check-list">
+            {(publish.checks ?? []).map((c: AnyRecord, i: number) => (
+              <li key={i} className={c.pass ? "check-ok" : "row-fail"}>
+                {c.pass ? "✅" : "❌"} {c.check}
+              </li>
+            ))}
+            <li className="check-ok">内部调试文件泄露：{publish.audit?.mapFiles?.length ?? 0} 个 map、{publish.audit?.internalSourceFiles?.length ?? 0} 个源码（应为 0）</li>
+          </ul>
         </div>
       )}
     </div>

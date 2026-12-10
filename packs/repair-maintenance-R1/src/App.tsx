@@ -18,9 +18,21 @@ const RELEASE = (import.meta.env.VITE_RELEASE as ReleaseId | undefined) ?? "R2";
 const DIAG_HOURS = new URLSearchParams(location.search).has("hoursError");
 const DIAG_PRINT = new URLSearchParams(location.search).has("printError");
 
+const RELEASE_LABEL: Record<ReleaseId, string> = {
+  R1: "旧版",
+  R2: "现行版",
+  R3: "候选版",
+};
+
 interface FaultState {
   receipt: FaultReceipt;
   details: string;
+}
+
+interface ReleaseStatusInfo {
+  release: string;
+  status: "published" | "candidate" | string;
+  entry?: string;
 }
 
 export function App() {
@@ -31,11 +43,29 @@ export function App() {
   const [printCaption, setPrintCaption] = useState<string>();
   const [fault, setFault] = useState<FaultState>();
   const [copied, setCopied] = useState(false);
+  const [statusInfo, setStatusInfo] = useState<ReleaseStatusInfo | null>(null);
 
   useEffect(() => {
     const onHashChange = () => setHash(location.hash);
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  // 读取本入口的发布状态（由发布把关在部署时写入；缺失时按版次推断）：
+  // 候选暂存入口一律“候选·未发布”；已发布入口读 release-status.json 的 published。
+  useEffect(() => {
+    let alive = true;
+    fetch("./release-status.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (alive && data && data.status) setStatusInfo(data as ReleaseStatusInfo);
+      })
+      .catch(() => {
+        /* 无法取得状态时按版次推断 */
+      });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const route = useMemo(() => parseHashRoute(hash), [hash]);
@@ -111,10 +141,24 @@ export function App() {
     setCopied(true);
   }
 
+  // 发布状态：候选暂存入口（/candidate/）一律“候选·未发布”；其余入口在
+  // 取得 release-status.json 且标为 published 时显示“已发布”。缺失（如尚未发布
+  // 的 /R3/）一律不显示“已发布”。线索来源见 scripts/publish-gate.mjs。
+  const isCandidateEntry = entryKind === "candidate" || statusInfo?.status === "candidate";
+  const isPublishedEntry = !isCandidateEntry && statusInfo?.status === "published";
+
   const qrKey = outlet ? `${RELEASE}:${entryKind}:${outlet.id}` : null;
   const qr = qrKey ? QR_BY_KEY[qrKey] : undefined;
   const canonicalQrPath =
-    entryKind === "directory" ? "/directory/" : entryKind === "R1" ? "/R1/" : entryKind === "R2" ? "/R2/" : "/";
+    entryKind === "directory"
+      ? "/directory/"
+      : entryKind === "R1"
+        ? "/R1/"
+        : entryKind === "R2"
+          ? "/R2/"
+          : entryKind === "R3"
+            ? "/R3/"
+            : "/";
 
   return (
     <main className="page" data-release-build={RELEASE}>
@@ -122,7 +166,7 @@ export function App() {
         <div className="brand">
           <p className="eyebrow">维修网点目录 · 柜台扫码查询接单时间</p>
           <h1>
-            {outlet ? outlet.name : `${RELEASE === "R1" ? "旧版" : "当前版"}维修网点目录`}
+            {outlet ? outlet.name : `${RELEASE_LABEL[RELEASE]}维修网点目录`}
           </h1>
         </div>
         <div className="badges">
@@ -130,8 +174,25 @@ export function App() {
             发行版 {RELEASE}
           </span>
           <span data-testid="entry-kind" className="badge badge-entry">
-            入口：{entryKind === "root" ? "根路径 /" : entryKind === "directory" ? "目录前缀 /directory/" : `版次入口 /${entryKind}/`}
+            入口：
+            {entryKind === "root"
+              ? "根路径 /"
+              : entryKind === "directory"
+                ? "目录前缀 /directory/"
+                : entryKind === "candidate"
+                  ? "候选暂存 /candidate/"
+                  : `版次入口 /${entryKind}/`}
           </span>
+          {isCandidateEntry && (
+            <span data-testid="release-status" className="badge badge-candidate">
+              候选 · 未发布
+            </span>
+          )}
+          {isPublishedEntry && (
+            <span data-testid="release-status" className="badge badge-published">
+              已发布
+            </span>
+          )}
         </div>
       </header>
 
@@ -160,7 +221,12 @@ export function App() {
           <p className="edition-note" data-testid="edition-note">
             {RELEASE_IDS.map((id) => (
               <span key={id} className={`edition-chip edition-chip-${id.toLowerCase()}`}>
-                {id}：{id === "R1" ? "印出时版次，时间冻结服务旧二维码" : "当前最新营业时间"}
+                {id}：
+                {id === "R1"
+                  ? "印出时版次，时间冻结服务旧二维码"
+                  : id === "R2"
+                    ? "现行目录营业时间"
+                    : "候选版，仅改一家营业时间（发布把关通过前不标为已发布）"}
               </span>
             ))}
           </p>
@@ -219,7 +285,10 @@ export function App() {
                 {outlet.name} · 工作日接单时间：{hoursText}
               </p>
               {weekendText && <p className="weekend-text">周末：{weekendText}</p>}
-              <p className="hours-edition">本表来自发行版 {RELEASE} 的专属营业表。</p>
+              <p className="hours-edition" data-testid="hours-edition">
+                本表来自发行版 {RELEASE} 的专属营业表（{RELEASE_LABEL[RELEASE]}）。
+                {isPublishedEntry ? "该入口已发布。" : isCandidateEntry ? "该入口为候选暂存，未发布。" : ""}
+              </p>
             </div>
           )}
           {printCaption && (
@@ -245,6 +314,7 @@ export function App() {
           <p className="diag-hint">
             值班演练入口：在本页网址后附加 <code>?hoursError=1</code> 可生成带 {RELEASE} 标识的营业表报错；
             附加 <code>?printError=1</code> 可生成共享打印模块报错。
+            {RELEASE === "R3" && " 候选版营业表仅在发布把关投放到齐后才可取得。"}
           </p>
         </section>
       )}

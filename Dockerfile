@@ -1,6 +1,6 @@
 # 维修网点目录 —— 一键构建与运行镜像
-# 多阶段不需要：镜像同时包含构建工具链、两版静态发布产物、值班台、分版维护包，
-# 以及 Playwright Chromium（可供容器内执行发布验收/离线 UI 验证）。
+# 多阶段不需要：镜像同时包含构建工具链、三版静态发布产物（R1 旧二维码 / R2 现行 / R3 候选）、
+# 值班台、分版维护包，以及 Playwright Chromium（可供容器内执行发布验收/中断续传验收/离线 UI 验证）。
 FROM node:22-bookworm-slim
 
 # 国内镜像源（题目环境已配置；其他网络环境也可正常访问官方源兜底）
@@ -23,7 +23,8 @@ RUN npm ci --no-audit --no-fund
 RUN unset PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD && \
     npx playwright install --with-deps chromium
 
-# 复制工程源码并构建：两版静态发布 site/、值班台 duty-dist/、维护包 maintenance/ 与 packs/
+# 复制工程源码并构建：三版构建 → site/（R1/R2 已发布；R3 只进入 .build/R3，未发布）、
+# 值班台 duty-dist/、维护包 maintenance/ 与 packs/
 COPY . .
 RUN npm run build:all && npm run finalize-packs
 

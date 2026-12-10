@@ -419,6 +419,33 @@ async function main() {
     console.log(`[accept] probe ${probe.path} -> ${result.status} (${result.bytes}B) ${expected ? "OK" : "BAD"}`);
   }
 
+  // ---- 3b) 发布状态不变量：注册表与 /R3/ 实际可达性一致（候选不得标为已发布） ----
+  try {
+    const res = await fetch(`${BASE}/published.json`, { cache: "no-store" });
+    const registry = res.ok ? await res.json() : null;
+    const r3 = registry?.releases?.R3;
+    const r3Probe = await httpProbe("/R3/");
+    let expected = true;
+    let verdict = "ok";
+    if (!r3) {
+      expected = false;
+      verdict = "异常：公开注册表缺少 R3 状态";
+    } else if (r3.status === "candidate") {
+      expected = r3Probe.status === 404;
+      verdict = expected ? "候选未发布：/R3/ 404（未标为已发布）" : `异常：候选未发布但 /R3/ HTTP ${r3Probe.status}`;
+    } else if (r3.status === "published") {
+      expected = r3Probe.status === 200;
+      verdict = expected ? "已发布：/R3/ 200" : `异常：登记已发布但 /R3/ HTTP ${r3Probe.status}`;
+    }
+    report.leakChecks.push({
+      path: "/R3/", kind: "publication-invariant", status: r3Probe.status, bytes: r3Probe.bytes, expected, verdict,
+      registryStatus: r3?.status ?? null,
+    });
+    console.log(`[accept] publication invariant R3=${r3?.status ?? "?"} -> /R3/ ${r3Probe.status} ${expected ? "OK" : "BAD"}`);
+  } catch (error) {
+    report.leakChecks.push({ path: "/published.json", kind: "publication-invariant", status: 0, bytes: 0, expected: false, verdict: `异常：${error.message ?? error}` });
+  }
+
   // ---- 4) 先汇总核心检查并落盘 v1（供值班台“验收记录”页在 UI 检查中读取）----
   for (const release of ["R1", "R2"]) {
     const r = report.releases[release];

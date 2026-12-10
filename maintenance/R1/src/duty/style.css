@@ -221,3 +221,39 @@ body {
   .duty-page { padding: 12px 10px 32px; }
   .release-select select { min-width: 0; width: 100%; }
 }
+
+/* ---- 发布把关（中断/续传）---- */
+.publish-gate { display: flex; flex-direction: column; gap: 14px; }
+.gate-head h3 { margin: 0 0 4px; }
+.gate-phase {
+  background: var(--blue-soft);
+  border: 1px solid #c7d2fe;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  color: var(--blue);
+}
+.gate-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gate-cards .material-card h4 { margin: 0 0 6px; }
+.gate-cards .material-card p { margin: 4px 0; }
+.gate-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.gate-handoff, .gate-pauses, .gate-publish {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.gate-handoff h4, .gate-pauses h4, .gate-publish h4 { margin: 0 0 8px; }
+.pill {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #eef1f0;
+  color: var(--muted);
+}
+.pill-pass { background: var(--green-soft); color: var(--green-dark); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+@media (max-width: 720px) {
+  .gate-cards { grid-template-columns: 1fr; }
+}

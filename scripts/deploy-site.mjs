@@ -1,17 +1,28 @@
 /**
- * 把 .build/<R> 的产物组装成公开静态站点 site/：
+ * 组装公开静态站点 site/（三版）：
  *   site/                 <- R2（根路径入口，自包含副本）
  *   site/directory/       <- R2（带目录前缀的迁移入口，自包含副本）
- *   site/R2/              <- R2（当前版次命名入口，当前 dispatch 二维码）
- *   site/R1/              <- R1（旧二维码印出版入口）
- *   site/dispatch/        <- 服务车打印发行包
+ *   site/R2/              <- R2（现行版次命名入口，当前 dispatch 二维码）
+ *   site/R1/              <- R1（旧二维码印出版入口，时间冻结）
+ *   site/R3/              <- R3（候选版正式入口；仅在发布把关通过后存在）
+ *   site/dispatch/        <- 服务车打印发行包（仅已发布版次）
+ *
+ * 已发布入口按“不可变资产保留”部署：
+ *  - 沿用上一轮部署中该入口的 assets/ 细粒度文件（同内容同 hash 的文件不变），
+ *    新构建只新增/替换变化的文件；不整体清空目录，确保“上一版页面一直开着的
+ *    居民”仍能动态导入其旧版专属营业表 chunk（旧哈希文件仍在）。
+ *  - R3 构建产物（.build/R3）不在此直接发布；由 scripts/publish-gate.mjs 按暂停点
+ *    分阶段投放 /candidate/ 与 /R3/。
+ *
  * 公开目录只复制 HTML/JS/CSS/图片等运行产物，绝不复制 *.map；
  * 并写出 reports/build-manifest.json（文件字节/哈希、入口与期望营业文本）。
  */
-import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { initialRegistry, writeJson, entryStatus } from "./release-registry.mjs";
+import { execFileSync } from "node:child_process";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = join(repoRoot, "site");
@@ -20,43 +31,103 @@ const only = onlyArg >= 0 ? process.argv[onlyArg + 1] : null;
 
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 
-function copyPublicBuild(buildRelease, targetRel) {
+function isAssetRel(relPath) {
+  return relPath === "assets" || relPath.startsWith("assets/");
+}
+
+/**
+ * 把 .build/<R> 增量部署到 site/<target>：
+ *  - 递归合并 assets/（保留仍被旧页面引用的旧内容 hash 文件，写入新文件）；
+ *  - 覆盖 index.html（新到访拿新首页）；
+ *  - 清除 target 下不属于该版入口的其它文件（不递归删除 assets/）。
+ */
+function deployIncremental(buildRelease, targetRel) {
   const src = join(repoRoot, ".build", buildRelease);
   const dest = join(siteDir, targetRel);
-  rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
-  // 只复制公开运行所需文件；*.map 一律不进入公开包。
-  cpSync(src, dest, {
-    recursive: true,
-    filter: (source) => !source.endsWith(".map"),
-  });
+
+  const walk = (dir, relPrefix, out) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(abs, rel, out);
+      else out.push({ abs, rel });
+    }
+  };
+  const files = [];
+  walk(src, "", files);
+
+  for (const file of files) {
+    if (file.rel.endsWith(".map")) continue; // 映射不进公开包
+    const target = join(dest, file.rel);
+    mkdirSync(dirname(target), { recursive: true });
+    cpSync(file.abs, target);
+  }
+
+  // 清理旧的非资产文件（HTML 等）以免残留上一版首页；assets 保留。
+  for (const entry of readdirSync(dest, { withFileTypes: true })) {
+    if (entry.isDirectory() && entry.name === "assets") continue;
+    if (!entry.isDirectory() && entry.name.endsWith(".map")) {
+      rmSync(join(dest, entry.name), { force: true });
+    }
+  }
   return dest;
 }
 
-// 全量构建时重建 site/；--only <R> 单独重建某一版时只替换该版入口副本，
-// 保留另一版已部署入口（两版可各自单独重建、互不影响）。
-if (!only) rmSync(siteDir, { recursive: true, force: true });
+if (!only) {
+  // 全量重建保留 R1/R2/directory 入口（及其 assets 中的历史内容哈希文件，
+  // 保证旧页可继续动态导入旧版营业表 chunk）；R3 与 candidate 由发布把关管理，
+  // 重建时清空，回到“候选未发布”初始态。
+  if (existsSync(siteDir)) {
+    for (const entry of readdirSync(siteDir, { withFileTypes: true })) {
+      const abs = join(siteDir, entry.name);
+      if (entry.isDirectory() && ["R1", "R2", "directory"].includes(entry.name)) continue;
+      if (entry.isDirectory()) {
+        rmSync(abs, { recursive: true, force: true });
+      } else if (entry.name.endsWith(".map")) {
+        rmSync(abs, { force: true });
+      }
+    }
+  }
+} else {
+  // 单版重建只处理该版入口（见下方 layout）。
+}
 mkdirSync(siteDir, { recursive: true });
 
 const layout = [];
 if (!only || only === "R2") {
-  layout.push({ release: "R2", target: "", entry: "/", role: "根路径当前版入口" });
+  layout.push({ release: "R2", target: "", entry: "/", role: "根路径现行版入口" });
   layout.push({ release: "R2", target: "directory", entry: "/directory/", role: "目录前缀迁移入口" });
-  layout.push({ release: "R2", target: "R2", entry: "/R2/", role: "当前版次二维码入口" });
+  layout.push({ release: "R2", target: "R2", entry: "/R2/", role: "现行版次二维码入口" });
 }
 if (!only || only === "R1") {
   layout.push({ release: "R1", target: "R1", entry: "/R1/", role: "旧二维码印出版入口" });
 }
 
 for (const item of layout) {
-  copyPublicBuild(item.release, item.target);
+  const dest = deployIncremental(item.release, item.target);
+  // 已发布入口写发布状态（页面据此标注“已发布”；候选版此处不会出现）
+  writeJson(join(dest, "release-status.json"), entryStatus(item.release, "published", item.entry));
   console.log(`[deploy] ${item.release} -> site/${item.target || "(root)"}  (${item.entry} ${item.role})`);
 }
 
-// 打印发行包进入公开站点（只含公开信息与二维码）
+// 打印发行包进入公开站点（只含公开信息与二维码；仅 R1/R2 已发布版次）
 const dispatchSrc = join(repoRoot, "dispatch");
 if (existsSync(dispatchSrc)) {
   cpSync(dispatchSrc, join(siteDir, "dispatch"), { recursive: true });
+}
+
+// 发布状态注册表：R1/R2 已发布，R3 候选（未发布、无正式入口）
+const registry = initialRegistry();
+writeJson(join(siteDir, "published.json"), registry);
+writeFileSync(join(repoRoot, "reports/publication-registry.json"), JSON.stringify(registry, null, 2) + "\n");
+
+// 重新构建即回到“候选未发布”初始态：同步复位发布会话（history 保存在 reports/publish-history.json），
+// 避免上一轮续传的 published 会话与刚重建的 site/ 状态错位。
+try {
+  execFileSync(process.execPath, [join(repoRoot, "scripts/publish-gate.mjs"), "--fresh"], { cwd: repoRoot, stdio: "pipe" });
+} catch (error) {
+  console.warn("[deploy] 发布会话复位失败（若未先构建 R3 可忽略）：", String(error.message ?? error));
 }
 
 // 汇总构建清单
@@ -81,7 +152,7 @@ function collectFiles(dir) {
 }
 
 const releasesMeta = {};
-for (const release of ["R1", "R2"]) {
+for (const release of ["R1", "R2", "R3"]) {
   const buildDir = join(repoRoot, ".build", release);
   if (!existsSync(buildDir)) continue;
   const allBuildFiles = collectFiles(buildDir);
@@ -99,33 +170,43 @@ for (const release of ["R1", "R2"]) {
 }
 
 // 公开站点安全扫描：不得存在 map / sourceMappingURL / sourcesContent 痕迹
-const siteFiles = collectFiles(siteDir);
-const mapLeakFiles = siteFiles.filter((f) => f.path.endsWith(".map")).map((f) => f.path);
-const sourceMappingRefs = [];
-for (const f of siteFiles) {
-  if (/\.(js|css|html)$/.test(f.path)) {
-    const content = readFileSync(join(siteDir, f.path), "utf8");
-    if (content.includes("sourceMappingURL")) sourceMappingRefs.push(f.path);
+function scanSecurity(files, rootDir) {
+  const mapLeakFiles = files.filter((f) => f.path.endsWith(".map")).map((f) => f.path);
+  const sourceMappingRefs = [];
+  for (const f of files) {
+    if (/\.(js|css|html)$/.test(f.path)) {
+      const content = readFileSync(join(rootDir, f.path), "utf8");
+      if (content.includes("sourceMappingURL")) sourceMappingRefs.push(f.path);
+    }
   }
+  const internalSourceFiles = files.filter((f) => /\.(ts|tsx|mjs|map)$/.test(f.path)).map((f) => f.path);
+  return {
+    mapFilesInSite: mapLeakFiles,
+    sourceMappingUrlRefs: sourceMappingRefs,
+    internalSourceLikeFiles: internalSourceFiles,
+    publicInternalSourceBytes: files
+      .filter((f) => /\.(ts|tsx|map)$/.test(f.path))
+      .reduce((s, f) => s + f.bytes, 0),
+    publicDebugMapBytes: mapLeakFiles.length
+      ? files.filter((f) => f.path.endsWith(".map")).reduce((s, f) => s + f.bytes, 0)
+      : 0,
+  };
 }
-const internalSourceFiles = siteFiles.filter((f) => /\.(ts|tsx|mjs|map)$/.test(f.path)).map((f) => f.path);
+
+const siteFiles = collectFiles(siteDir);
+const securityScan = scanSecurity(siteFiles, siteDir);
 
 const manifest = {
   generatedAt: new Date().toISOString(),
   siteDir: relative(repoRoot, siteDir),
   layout,
   releases: releasesMeta,
-  securityScan: {
-    mapFilesInSite: mapLeakFiles,
-    sourceMappingUrlRefs: sourceMappingRefs,
-    internalSourceLikeFiles: internalSourceFiles,
-    publicInternalSourceBytes: siteFiles
-      .filter((f) => /\.(ts|tsx|map)$/.test(f.path))
-      .reduce((s, f) => s + f.bytes, 0),
-    publicDebugMapBytes: mapLeakFiles.length
-      ? siteFiles.filter((f) => f.path.endsWith(".map")).reduce((s, f) => s + f.bytes, 0)
-      : 0,
+  publication: {
+    published: ["R1", "R2"],
+    candidate: ["R3"],
+    note: "R3 候选版尚未发布；首页可先可见（/candidate/），营业表到齐且交接完成后由发布把关晋升 /R3/。",
   },
+  securityScan,
   siteTotalBytes: siteFiles.reduce((s, f) => s + f.bytes, 0),
   siteFileCount: siteFiles.length,
 };
@@ -133,9 +214,9 @@ mkdirSync(join(repoRoot, "reports"), { recursive: true });
 writeFileSync(join(repoRoot, "reports/build-manifest.json"), JSON.stringify(manifest, null, 2));
 console.log(
   `[deploy] site/ 共 ${manifest.siteFileCount} 个文件 / ${manifest.siteTotalBytes} 字节；` +
-    `map 泄漏 ${mapLeakFiles.length}，sourceMappingURL 引用 ${sourceMappingRefs.length}，内部源码类文件 ${internalSourceFiles.length}`,
+    `map 泄漏 ${securityScan.mapFilesInSite.length}，sourceMappingURL 引用 ${securityScan.sourceMappingUrlRefs.length}，内部源码类文件 ${securityScan.internalSourceLikeFiles.length}`,
 );
-if (mapLeakFiles.length || sourceMappingRefs.length || internalSourceFiles.length) {
+if (securityScan.mapFilesInSite.length || securityScan.sourceMappingUrlRefs.length || securityScan.internalSourceLikeFiles.length) {
   console.error("[deploy] 公开包发现内部源码/调试映射，部署失败");
   process.exit(1);
 }

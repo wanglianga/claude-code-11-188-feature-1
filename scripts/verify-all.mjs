@@ -1,8 +1,9 @@
 /**
  * 一键全量构建与验证（README 中的 `npm run verify`）：
- *   1. 构建两版静态发布 + 值班台 + 分版维护包；
+ *   1. 构建三版静态发布 + 值班台 + 分版维护包；
  *   2. 启动总部服务器（独立端口 VERIFY_PORT，默认 8137）；
  *   3. 发布验收（真实浏览器遍历全部入口 + 两条报错定位 + 泄露检查 + 值班/离线包 UI）；
+ *   3b. 三版中断/续传发布验收（复位→暂停点 A→暂停点 B→交接→续传发布，真实浏览器）；
  *   4. R1 单网点更正演练（隔离补丁构建 + 重领清单 + R2 隔离）；
  *   5. 两种班次工单演练；
  *   6. 资料量计量；
@@ -51,7 +52,7 @@ function waitForServer(url, timeoutMs = 15_000) {
 }
 
 // 1) 构建
-if (!stage("构建：两版发布 + 值班台 + 维护包", [resolve(repoRoot, "scripts/build-all.mjs")])) {
+if (!stage("构建：三版发布 + 值班台 + 维护包", [resolve(repoRoot, "scripts/build-all.mjs")])) {
   process.exit(1);
 }
 
@@ -81,6 +82,9 @@ process.on("exit", shutdown);
 // 3-8) 验证阶段（即使某阶段失败也继续跑完，最后统一汇总）
 stage("发布验收（Playwright 全入口 + 报错定位 + 安全 + UI）", [
   resolve(repoRoot, "scripts/acceptance.mjs"), "--base", BASE,
+]);
+stage("三版中断/续传发布验收（暂停点 A/B + 交接 + 续传发布）", [
+  resolve(repoRoot, "scripts/resume-acceptance.mjs"), "--base", BASE,
 ]);
 stage("旧版 R1 单网点更正演练", [resolve(repoRoot, "scripts/correct-r1.mjs")]);
 stage("两种班次工单演练", [resolve(repoRoot, "scripts/shift-drill.mjs")]);

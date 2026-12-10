@@ -1,10 +1,10 @@
 /**
  * 总部/值班一体化服务器（零依赖 Node http）：
- *   /                 -> site/            公开静态发布（R1/R2 全部居民入口，不含源码与 map）
+ *   /                 -> site/            公开静态发布（R1 旧版 / R2 现行 / R3 候选，不含源码与 map）
  *   /duty/            -> duty-dist/        值班台界面（登录页本身公开，数据 API 需登录）
  *   /maintenance/     -> maintenance/      两版调试维护资料（必须登录，匿名 401）
  *   /packs/           -> packs/            可领走的单版离线包（必须登录）
- *   /api/login|logout|session|state|sample-errors|lookup|accept
+ *   /api/login|logout|session|state|sample-errors|lookup|accept|publication|gate
  *
  * 测试账号由环境变量 DUTY_USER/DUTY_PASS 覆盖，默认 duty / duty123（README 已列明）。
  */
@@ -160,6 +160,32 @@ function readReportJson(name) {
   return JSON.parse(readFileSync(p, "utf8"));
 }
 
+function readSiteJson(name) {
+  const p = join(SITE_DIR, name);
+  if (!existsSync(p)) return null;
+  return JSON.parse(readFileSync(p, "utf8"));
+}
+
+const GATE_PHASES = ["pre-candidate", "pause-home", "pause-hours", "handoff", "published", "publish-blocked"];
+
+function runPublishGate(args) {
+  return new Promise((resolvePromise) => {
+    const child = spawn(process.execPath, [join(repoRoot, "scripts/publish-gate.mjs"), ...args], {
+      cwd: repoRoot,
+      env: { ...process.env },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let log = "";
+    const append = (chunk) => {
+      log += chunk.toString();
+      if (log.length > 120_000) log = log.slice(-120_000);
+    };
+    child.stdout.on("data", append);
+    child.stderr.on("data", append);
+    child.on("close", (code) => resolvePromise({ code, log }));
+  });
+}
+
 function runAcceptance() {
   return new Promise((resolvePromise) => {
     const baseUrl = `http://127.0.0.1:${PORT}`;
@@ -267,6 +293,31 @@ const server = createServer(async (req, res) => {
       return sendJson(res, code === 0 ? 200 : 500, { ok: code === 0, code, log, report });
     }
 
+    // ---- 发布把关（中断/续传）API ----
+    if (pathname === "/api/publication" && method === "GET") {
+      return sendJson(res, 200, {
+        registry: readSiteJson("published.json"),
+        session: readReportJson("publish-session.json"),
+        handoff: readReportJson("handoff-report.json"),
+      });
+    }
+
+    if (pathname === "/api/gate" && method === "POST") {
+      const body = await readBody(req, 10_000);
+      const action = String(body.action ?? "");
+      const stepMap = { "step-home": ["--step", "candidate-home"], "step-hours": ["--step", "candidate-hours"], handoff: ["--handoff"], resume: ["--resume"], fresh: ["--fresh"], status: ["--status"] };
+      if (!stepMap[action]) return sendJson(res, 400, { ok: false, error: `未知发布把关动作：${action}` });
+      const { code, log } = await runPublishGate(stepMap[action]);
+      return sendJson(res, code === 0 ? 200 : 500, {
+        ok: code === 0,
+        code,
+        log,
+        session: readReportJson("publish-session.json"),
+        handoff: readReportJson("handoff-report.json"),
+        registry: readSiteJson("published.json"),
+      });
+    }
+
     // ---- 受保护静态资料 ----
     if (pathname.startsWith("/maintenance/")) {
       return serveStatic(req, res, MAINT_DIR, pathname.slice("/maintenance".length) || "/");
@@ -283,10 +334,21 @@ const server = createServer(async (req, res) => {
 
     // ---- 公开站点（根路径与所有版次/前缀入口）----
     // 目录无尾斜杠时补斜杠，保证相对资源路径解析正确
-    const dirRedirects = ["/directory", "/R1", "/R2"];
+    const dirRedirects = ["/directory", "/R1", "/R2", "/R3", "/candidate"];
     if (dirRedirects.includes(pathname)) {
       res.writeHead(301, { Location: `${pathname}/`, ...SECURITY_HEADERS });
       return res.end();
+    }
+
+    // 发布把关：未发布的 /R3/ 一律 404（不得在发布把关通过前对外“已发布”）。
+    if (pathname === "/R3" || pathname.startsWith("/R3/")) {
+      const registry = readSiteJson("published.json");
+      const r3 = registry?.releases?.R3;
+      const published = r3?.status === "published";
+      if (!published) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", ...SECURITY_HEADERS });
+        return res.end("404 Not Found（R3 候选版尚未通过发布把关，未发布）");
+      }
     }
     return serveStatic(req, res, SITE_DIR, pathname);
   } catch (error) {
@@ -296,7 +358,7 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`[server] 维修网点目录服务器已启动: http://${HOST}:${PORT}/`);
-  console.log(`[server] 居民入口: / （R2 当前版）  /directory/ （前缀入口）  /R1/ （旧二维码）  /R2/ （当前版次）`);
+  console.log(`[server] 居民入口: / 与 /directory/ （R2 现行版）  /R1/ （旧二维码）  /R2/ （现行版次）  /candidate/ （R3 候选·未发布）  /R3/ （R3 候选通过发布把关后可用）`);
   console.log(`[server] 值班台: http://127.0.0.1:${PORT}/duty/  测试账号 ${DUTY_USER} / ${DUTY_PASS}`);
   console.log(`[server] 维护资料 /maintenance/ 与 /packs/ 需登录；公开站点根目录 ${relative(repoRoot, SITE_DIR)}`);
 });

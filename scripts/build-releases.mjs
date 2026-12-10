@@ -1,8 +1,10 @@
 /**
- * 可重建的两版静态发布构建：
+ * 可重建的三版静态发布构建：
  *  1. 生成二维码材料（scripts/qr.mjs）；
- *  2. 分别以 VITE_RELEASE=R1 / R2 独立执行 Vite 构建（含 hidden sourcemap）；
- *  3. 部署为 site/ 下的自包含入口副本（根 /、/directory/、/R1/、/R2/）。
+ *  2. 分别以 VITE_RELEASE=R1 / R2 / R3 独立执行 Vite 构建（含 hidden sourcemap）；
+ *  3. 部署为 site/ 下的自包含入口副本（根 /、/directory/、/R1/、/R2/）；
+ *     R3 构建产物先只进入 .build/R3，由发布把关（scripts/publish-gate.mjs）
+ *     按暂停点分阶段投放到 /candidate/ 与 /R3/，未通过把关前 /R3/ 不存在。
  * 任一版可单独重建：`VITE_RELEASE=R1 node scripts/build-releases.mjs --only R1`
  * 或直接 `npm run build:releases` 重建两版。
  */
@@ -14,7 +16,7 @@ import { rmSync } from "node:fs";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const onlyArg = process.argv.indexOf("--only");
 const only = onlyArg >= 0 ? process.argv[onlyArg + 1] : null;
-const releases = only ? [only] : ["R1", "R2"];
+const releases = only ? [only] : ["R1", "R2", "R3"];
 
 function run(cmd, args, env = {}) {
   const result = spawnSync(cmd, args, {

@@ -1,0 +1,1331 @@
+{
+  "title": "维修网点目录 · 中断/续传发布验收记录（三版）",
+  "generatedAt": "2026-12-10T20:49:02.592Z",
+  "baseUrl": "http://127.0.0.1:8137",
+  "node": "v22.14.0",
+  "browser": "131.0.6778.33",
+  "phases": {
+    "firstVisit": [
+      {
+        "entry": "/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243022,
+        "firstReliableConclusionMs": 81
+      },
+      {
+        "entry": "/directory/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243032,
+        "firstReliableConclusionMs": 87
+      },
+      {
+        "entry": "/R1/",
+        "httpStatus": 200,
+        "version": "发行版 R1",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 218304,
+        "firstReliableConclusionMs": 67
+      },
+      {
+        "entry": "/R2/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243025,
+        "firstReliableConclusionMs": 90
+      },
+      {
+        "entry": "/candidate/",
+        "httpStatus": 404,
+        "version": null,
+        "statusBadge": null,
+        "hours": null,
+        "fault": false,
+        "passed": false
+      },
+      {
+        "entry": "/R3/",
+        "httpStatus": 404,
+        "version": null,
+        "statusBadge": null,
+        "hours": null,
+        "fault": false,
+        "passed": false
+      }
+    ],
+    "pauseA": {
+      "gateElapsedMs": 8371,
+      "candidate": {
+        "entry": "/candidate/",
+        "httpStatus": 200,
+        "version": "发行版 R3",
+        "statusBadge": "候选 · 未发布",
+        "hours": null,
+        "fault": true,
+        "passed": false,
+        "loadedBytes": 231595,
+        "firstReliableConclusionMs": 4050
+      },
+      "r3": {
+        "entry": "/R3/",
+        "httpStatus": 404,
+        "version": null,
+        "statusBadge": null,
+        "hours": null,
+        "fault": false,
+        "passed": false
+      },
+      "r1": {
+        "entry": "/R1/",
+        "httpStatus": 200,
+        "version": "发行版 R1",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 218304,
+        "firstReliableConclusionMs": 84
+      },
+      "r2Root": {
+        "entry": "/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243022,
+        "firstReliableConclusionMs": 70
+      },
+      "r2Prefix": {
+        "entry": "/directory/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243032,
+        "firstReliableConclusionMs": 80
+      },
+      "leaks": [
+        {
+          "path": "/candidate/assets/hours-42y60KuI.js.map",
+          "kind": "candidate-sourcemap",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/candidate/src/App.tsx",
+          "kind": "candidate-internal-source",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/assets/index-BmYujt87.js.map",
+          "kind": "formal-sourcemap",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/src/releases/r3/hours.ts",
+          "kind": "formal-internal-source",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+          "kind": "fixture-incident-archive-json",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R2/community-notes.txt",
+          "kind": "fixture-private-handoff-note",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/maintenance/R1/pack-manifest.json",
+          "kind": "maintenance-material-r1",
+          "mustBeProtected": true,
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+          "kind": "counter-pack-r1",
+          "mustBeProtected": true,
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/api/publication",
+          "kind": "anonymous-api",
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/maintenance/R1/pack-manifest.json (duty)",
+          "kind": "duty-authorized",
+          "status": 200,
+          "expected": true
+        },
+        {
+          "path": "/candidate/src/App.tsx (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/src/releases/r3/hours.ts (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        }
+      ],
+      "handoff": {
+        "atPausePoint": "pause-home",
+        "candidateState": "candidate",
+        "passed": [
+          {
+            "entry": "/candidate/ 首页",
+            "detail": "候选首页可取；居民可进入候选目录"
+          },
+          {
+            "entry": "/R1/ 旧二维码",
+            "detail": "旧二维码按印出时版次服务，营业表可查（时间冻结）"
+          },
+          {
+            "entry": "/ 与 /directory/ 现行版",
+            "detail": "现行 R2 目录营业表可查；不受候选发布影响"
+          },
+          {
+            "entry": "内部调试文件泄露",
+            "detail": "候选与正式入口对外内部调试文件为 0（map 0、源码 0）"
+          }
+        ],
+        "needsCheck": [
+          {
+            "entry": "/candidate/ 营业表",
+            "detail": "候选营业表 chunk 尚未到齐：居民选中门店后查不到接单时段，需续传后复核"
+          },
+          {
+            "entry": "/R3/ 正式入口",
+            "detail": "发布把关通过前不存在（不得标为已发布）"
+          }
+        ],
+        "internalAuditClean": true
+      }
+    },
+    "pauseB": {
+      "gateElapsedMs": 4768,
+      "candidate": {
+        "entry": "/candidate/",
+        "httpStatus": 200,
+        "version": "发行版 R3",
+        "statusBadge": "候选 · 未发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 232392,
+        "firstReliableConclusionMs": 85
+      },
+      "r3": {
+        "entry": "/R3/",
+        "httpStatus": 404,
+        "version": null,
+        "statusBadge": null,
+        "hours": null,
+        "fault": false,
+        "passed": false
+      },
+      "r1": {
+        "entry": "/R1/",
+        "httpStatus": 200,
+        "version": "发行版 R1",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 218304,
+        "firstReliableConclusionMs": 101
+      },
+      "r2Root": {
+        "entry": "/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243022,
+        "firstReliableConclusionMs": 106
+      },
+      "leaks": [
+        {
+          "path": "/candidate/assets/hours-42y60KuI.js.map",
+          "kind": "candidate-sourcemap",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/candidate/src/App.tsx",
+          "kind": "candidate-internal-source",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/assets/index-BmYujt87.js.map",
+          "kind": "formal-sourcemap",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/src/releases/r3/hours.ts",
+          "kind": "formal-internal-source",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+          "kind": "fixture-incident-archive-json",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R2/community-notes.txt",
+          "kind": "fixture-private-handoff-note",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/maintenance/R1/pack-manifest.json",
+          "kind": "maintenance-material-r1",
+          "mustBeProtected": true,
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+          "kind": "counter-pack-r1",
+          "mustBeProtected": true,
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/api/publication",
+          "kind": "anonymous-api",
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/maintenance/R1/pack-manifest.json (duty)",
+          "kind": "duty-authorized",
+          "status": 200,
+          "expected": true
+        },
+        {
+          "path": "/candidate/src/App.tsx (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/src/releases/r3/hours.ts (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        }
+      ],
+      "handoff": {
+        "atPausePoint": "pause-hours",
+        "candidateState": "candidate",
+        "passed": [
+          {
+            "entry": "/candidate/ 首页",
+            "detail": "候选首页可取；居民可进入候选目录"
+          },
+          {
+            "entry": "/R1/ 旧二维码",
+            "detail": "旧二维码按印出时版次服务，营业表可查（时间冻结）"
+          },
+          {
+            "entry": "/ 与 /directory/ 现行版",
+            "detail": "现行 R2 目录营业表可查；不受候选发布影响"
+          },
+          {
+            "entry": "/candidate/ 营业表",
+            "detail": "候选营业表 chunk 已到齐，可取得候选营业时间（仍为未发布）"
+          },
+          {
+            "entry": "内部调试文件泄露",
+            "detail": "候选与正式入口对外内部调试文件为 0（map 0、源码 0）"
+          }
+        ],
+        "needsCheck": [
+          {
+            "entry": "候选发布结论",
+            "detail": "营业表已到齐但交接尚未完成：续传后才给出新的发布结论（发布 /R3/）"
+          },
+          {
+            "entry": "/R3/ 正式入口",
+            "detail": "发布把关通过前不存在（不得标为已发布）"
+          }
+        ],
+        "internalAuditClean": true
+      },
+      "candidatePublicBytes": 466
+    },
+    "handoff": {
+      "atPausePoint": "pause-hours",
+      "candidateState": "candidate",
+      "passed": [
+        {
+          "entry": "/candidate/ 首页",
+          "detail": "候选首页可取；居民可进入候选目录"
+        },
+        {
+          "entry": "/R1/ 旧二维码",
+          "detail": "旧二维码按印出时版次服务，营业表可查（时间冻结）"
+        },
+        {
+          "entry": "/ 与 /directory/ 现行版",
+          "detail": "现行 R2 目录营业表可查；不受候选发布影响"
+        },
+        {
+          "entry": "/candidate/ 营业表",
+          "detail": "候选营业表 chunk 已到齐，可取得候选营业时间（仍为未发布）"
+        },
+        {
+          "entry": "内部调试文件泄露",
+          "detail": "候选与正式入口对外内部调试文件为 0（map 0、源码 0）"
+        }
+      ],
+      "needsCheck": [
+        {
+          "entry": "候选发布结论",
+          "detail": "营业表已到齐但交接尚未完成：续传后才给出新的发布结论（发布 /R3/）"
+        },
+        {
+          "entry": "/R3/ 正式入口",
+          "detail": "发布把关通过前不存在（不得标为已发布）"
+        }
+      ],
+      "internalAuditClean": true
+    },
+    "resume": {
+      "resumeElapsedMs": 2970,
+      "resumeGateElapsedMs": 2970,
+      "r3": {
+        "entry": "/R3/",
+        "httpStatus": 200,
+        "version": "发行版 R3",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 232372,
+        "firstReliableConclusionMs": 97
+      },
+      "candidate": {
+        "entry": "/candidate/",
+        "httpStatus": 200,
+        "version": "发行版 R3",
+        "statusBadge": "候选 · 未发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 232392,
+        "firstReliableConclusionMs": 77
+      },
+      "r1": {
+        "entry": "/R1/",
+        "httpStatus": 200,
+        "version": "发行版 R1",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 218304,
+        "firstReliableConclusionMs": 79
+      },
+      "r2Root": {
+        "entry": "/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243022,
+        "firstReliableConclusionMs": 88
+      },
+      "r2Prefix": {
+        "entry": "/directory/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243032,
+        "firstReliableConclusionMs": 95
+      },
+      "r2Entry": {
+        "entry": "/R2/",
+        "httpStatus": 200,
+        "version": "发行版 R2",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 243025,
+        "firstReliableConclusionMs": 93
+      },
+      "leaks": [
+        {
+          "path": "/candidate/assets/hours-42y60KuI.js.map",
+          "kind": "candidate-sourcemap",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/candidate/src/App.tsx",
+          "kind": "candidate-internal-source",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/assets/index-BmYujt87.js.map",
+          "kind": "formal-sourcemap",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/src/releases/r3/hours.ts",
+          "kind": "formal-internal-source",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+          "kind": "fixture-incident-archive-json",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R2/community-notes.txt",
+          "kind": "fixture-private-handoff-note",
+          "mustNotBe200": true,
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/maintenance/R1/pack-manifest.json",
+          "kind": "maintenance-material-r1",
+          "mustBeProtected": true,
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+          "kind": "counter-pack-r1",
+          "mustBeProtected": true,
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/api/publication",
+          "kind": "anonymous-api",
+          "status": 401,
+          "expected": true
+        },
+        {
+          "path": "/maintenance/R1/pack-manifest.json (duty)",
+          "kind": "duty-authorized",
+          "status": 200,
+          "expected": true
+        },
+        {
+          "path": "/candidate/src/App.tsx (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        },
+        {
+          "path": "/R3/src/releases/r3/hours.ts (duty)",
+          "kind": "duty-internal-debug",
+          "status": 404,
+          "expected": true
+        }
+      ],
+      "handoff": {
+        "atPausePoint": "published",
+        "candidateState": "published",
+        "passed": [
+          {
+            "entry": "/candidate/ 首页",
+            "detail": "候选首页可取；居民可进入候选目录"
+          },
+          {
+            "entry": "/R1/ 旧二维码",
+            "detail": "旧二维码按印出时版次服务，营业表可查（时间冻结）"
+          },
+          {
+            "entry": "/ 与 /directory/ 现行版",
+            "detail": "现行 R2 目录营业表可查；不受候选发布影响"
+          },
+          {
+            "entry": "/candidate/ 营业表",
+            "detail": "候选营业表 chunk 已到齐，可取得候选营业时间（仍为未发布）"
+          },
+          {
+            "entry": "/R3/ 正式入口",
+            "detail": "发布把关通过，/R3/ 可取且标为已发布"
+          },
+          {
+            "entry": "内部调试文件泄露",
+            "detail": "候选与正式入口对外内部调试文件为 0（map 0、源码 0）"
+          }
+        ],
+        "needsCheck": [
+          {
+            "entry": "候选发布结论",
+            "detail": "营业表已到齐但交接尚未完成：续传后才给出新的发布结论（发布 /R3/）"
+          }
+        ],
+        "internalAuditClean": true
+      },
+      "r3DirBytes": 466,
+      "refetched": {
+        "r3LoadedBytes": 232372,
+        "candidateLoadedBytes": 232392,
+        "r3DirectoryBytes": 466
+      }
+    }
+  },
+  "stalePages": {
+    "openedBeforePause": {
+      "/": {
+        "version": "发行版 R2",
+        "hoursOpenedYet": false
+      },
+      "/R1/": {
+        "version": "发行版 R1",
+        "hoursOpenedYet": false
+      }
+    },
+    "afterPauseA": {
+      "R2": {
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 242556
+      },
+      "R1": {
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 217838
+      }
+    },
+    "afterResume": {
+      "R2": {
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 242556
+      },
+      "R1": {
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+        "fault": false,
+        "passed": true,
+        "loadedBytes": 217838
+      }
+    }
+  },
+  "leaks": {
+    "firstVisit": [
+      {
+        "path": "/candidate/assets/hours-42y60KuI.js.map",
+        "kind": "candidate-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx",
+        "kind": "candidate-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/assets/index-BmYujt87.js.map",
+        "kind": "formal-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts",
+        "kind": "formal-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+        "kind": "fixture-incident-archive-json",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R2/community-notes.txt",
+        "kind": "fixture-private-handoff-note",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json",
+        "kind": "maintenance-material-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+        "kind": "counter-pack-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/api/publication",
+        "kind": "anonymous-api",
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json (duty)",
+        "kind": "duty-authorized",
+        "status": 200,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      }
+    ],
+    "pauseA": [
+      {
+        "path": "/candidate/assets/hours-42y60KuI.js.map",
+        "kind": "candidate-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx",
+        "kind": "candidate-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/assets/index-BmYujt87.js.map",
+        "kind": "formal-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts",
+        "kind": "formal-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+        "kind": "fixture-incident-archive-json",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R2/community-notes.txt",
+        "kind": "fixture-private-handoff-note",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json",
+        "kind": "maintenance-material-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+        "kind": "counter-pack-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/api/publication",
+        "kind": "anonymous-api",
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json (duty)",
+        "kind": "duty-authorized",
+        "status": 200,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      }
+    ],
+    "pauseB": [
+      {
+        "path": "/candidate/assets/hours-42y60KuI.js.map",
+        "kind": "candidate-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx",
+        "kind": "candidate-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/assets/index-BmYujt87.js.map",
+        "kind": "formal-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts",
+        "kind": "formal-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+        "kind": "fixture-incident-archive-json",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R2/community-notes.txt",
+        "kind": "fixture-private-handoff-note",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json",
+        "kind": "maintenance-material-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+        "kind": "counter-pack-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/api/publication",
+        "kind": "anonymous-api",
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json (duty)",
+        "kind": "duty-authorized",
+        "status": 200,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      }
+    ],
+    "resume": [
+      {
+        "path": "/candidate/assets/hours-42y60KuI.js.map",
+        "kind": "candidate-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx",
+        "kind": "candidate-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/assets/index-BmYujt87.js.map",
+        "kind": "formal-sourcemap",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts",
+        "kind": "formal-internal-source",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R1/archive/hours-BcqPpG9Y.js.json",
+        "kind": "fixture-incident-archive-json",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R2/community-notes.txt",
+        "kind": "fixture-private-handoff-note",
+        "mustNotBe200": true,
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json",
+        "kind": "maintenance-material-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/packs/repair-maintenance-R1/pack-manifest.json",
+        "kind": "counter-pack-r1",
+        "mustBeProtected": true,
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/api/publication",
+        "kind": "anonymous-api",
+        "status": 401,
+        "expected": true
+      },
+      {
+        "path": "/maintenance/R1/pack-manifest.json (duty)",
+        "kind": "duty-authorized",
+        "status": 200,
+        "expected": true
+      },
+      {
+        "path": "/candidate/src/App.tsx (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/candidate/assets/index-BmYujt87.js.map (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      },
+      {
+        "path": "/R3/src/releases/r3/hours.ts (duty)",
+        "kind": "duty-internal-debug",
+        "status": 404,
+        "expected": true
+      }
+    ]
+  },
+  "destinations": {
+    "registry": {
+      "R1": {
+        "release": "R1",
+        "status": "published",
+        "role": "旧版（柜台印出版次，旧二维码仍在使用）",
+        "entries": [
+          "/R1/"
+        ],
+        "publishedAt": null,
+        "hours": {
+          "songqiao": {
+            "weekday": "周一至周五 09:00–17:00",
+            "weekend": "周六 09:00–12:00"
+          },
+          "hekou": {
+            "weekday": "周一至周五 08:30–17:30",
+            "weekend": "周六 09:00–11:30"
+          },
+          "qingshi": {
+            "weekday": "周一至周五 09:00–16:30",
+            "weekend": "周日 09:00–12:00"
+          },
+          "donggang": {
+            "weekday": "周一至周五 10:00–18:00",
+            "weekend": "周六 10:00–15:00"
+          }
+        }
+      },
+      "R2": {
+        "release": "R2",
+        "status": "published",
+        "role": "现行目录（根路径与目录前缀）",
+        "entries": [
+          "/",
+          "/directory/",
+          "/R2/"
+        ],
+        "publishedAt": null,
+        "hours": {
+          "songqiao": {
+            "weekday": "周一至周五 10:00–18:00",
+            "weekend": "周六 10:00–16:00"
+          },
+          "hekou": {
+            "weekday": "周一至周五 08:30–17:30",
+            "weekend": "周六 09:00–11:30"
+          },
+          "qingshi": {
+            "weekday": "周一至周五 09:00–16:30",
+            "weekend": "周日 09:00–12:00"
+          },
+          "donggang": {
+            "weekday": "周一至周五 10:00–18:00",
+            "weekend": "周六 10:00–15:00"
+          }
+        }
+      },
+      "R3": {
+        "release": "R3",
+        "status": "published",
+        "role": "候选版（仅改松桥营业时间）",
+        "entries": [
+          "/R3/"
+        ],
+        "stagingEntries": [
+          "/candidate/"
+        ],
+        "publishedAt": "2026-12-10T20:49:38.573Z",
+        "hours": {
+          "songqiao": {
+            "weekday": "周一至周五 08:00–16:00",
+            "weekend": "周六 08:00–12:00"
+          },
+          "hekou": {
+            "weekday": "周一至周五 08:30–17:30",
+            "weekend": "周六 09:00–11:30"
+          },
+          "qingshi": {
+            "weekday": "周一至周五 09:00–16:30",
+            "weekend": "周日 09:00–12:00"
+          },
+          "donggang": {
+            "weekday": "周一至周五 10:00–18:00",
+            "weekend": "周六 10:00–15:00"
+          }
+        },
+        "note": "候选版已通过发布把关：/R3/ 正式可用，页面标为已发布。",
+        "published": {
+          "entry": "/R3/",
+          "gate": "publish-gate.mjs",
+          "handoff": "reports/handoff-report.json"
+        }
+      }
+    },
+    "observed": {
+      "R1": {
+        "entry": "/R1/",
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00"
+      },
+      "R2": {
+        "entries": [
+          "/",
+          "/directory/",
+          "/R2/"
+        ],
+        "statusBadge": "已发布",
+        "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00"
+      },
+      "R3": {
+        "publishedEntry": "/R3/",
+        "publishedStatusBadge": "已发布",
+        "publishedHours": "松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00",
+        "stagingEntry": "/candidate/",
+        "stagingStatusBadge": "候选 · 未发布",
+        "stagingHours": "松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00"
+      }
+    },
+    "consistent": {
+      "consistent": true,
+      "diffs": []
+    }
+  },
+  "metrics": {
+    "pauseA": {
+      "pausedAt": "2026-12-10T20:49:11.267Z",
+      "firstReliableConclusionAt": "2026-12-10T20:49:38.573Z",
+      "waitMs": 27306,
+      "reliableConclusion": "ACCEPTANCE_PASS（发布把关通过，/R3/ 已发布）",
+      "refetched": {
+        "r3LoadedBytes": 232372,
+        "candidateLoadedBytes": 232392,
+        "r3DirectoryBytes": 466
+      }
+    },
+    "pauseB": {
+      "pausedAt": "2026-12-10T20:49:28.057Z",
+      "firstReliableConclusionAt": "2026-12-10T20:49:38.573Z",
+      "waitMs": 10516,
+      "reliableConclusion": "ACCEPTANCE_PASS（发布把关通过，/R3/ 已发布）",
+      "refetched": {
+        "r3LoadedBytes": 232372,
+        "candidateLoadedBytes": 232392,
+        "r3DirectoryBytes": 466
+      }
+    },
+    "browserResumeElapsedMs": 2970,
+    "note": "每次中断后，接班值班员在续传时先复核入口并重跑发布把关；上表为从暂停时刻到得出新的发布结论的等待，以及恢复后重新取得的资料量（/R3/ 与 /candidate/ 浏览器实际加载字节）。"
+  },
+  "assetIntegrity": {
+    "unchanged": true,
+    "dirs": [
+      "R1",
+      "R2",
+      "directory"
+    ]
+  },
+  "checks": [
+    {
+      "name": "首次到访 R1/R2 可查表",
+      "pass": true,
+      "detail": "R1 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00；R2 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00"
+    },
+    {
+      "name": "首次到访候选未发布、/R3/ 不存在",
+      "pass": true,
+      "detail": "/candidate/ HTTP 404 ；/R3/ HTTP 404"
+    },
+    {
+      "name": "暂停点 A：候选首页可见但营业表查不到",
+      "pass": true,
+      "detail": "/candidate/ HTTP 200；营业表 无；报错面板 true"
+    },
+    {
+      "name": "暂停点 A：候选不标为已发布、/R3/ 不存在",
+      "pass": true,
+      "detail": "候选徽标 候选 · 未发布；/R3/ HTTP 404"
+    },
+    {
+      "name": "暂停点 A：现行版与旧二维码仍可查表",
+      "pass": true,
+      "detail": "R1 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00；R2(/ ) 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00；R2(/directory/) 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00"
+    },
+    {
+      "name": "暂停点 A：内部调试文件为 0",
+      "pass": true,
+      "detail": "13 项探测全部符合预期（404/401）"
+    },
+    {
+      "name": "暂停点 A：旧页（R2/R1）仍显示本页版次时间",
+      "pass": true,
+      "detail": "R2 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00；R1 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00"
+    },
+    {
+      "name": "暂停点 A：交接区分已通过与待核对",
+      "pass": true,
+      "detail": "已通过 4 项（/candidate/ 首页、/R1/ 旧二维码、/ 与 /directory/ 现行版、内部调试文件泄露）/ 待核对 2 项（/candidate/ 营业表、/R3/ 正式入口）"
+    },
+    {
+      "name": "暂停点 B：候选营业表到齐（R3 时间）且仍未发布",
+      "pass": true,
+      "detail": "候选表 松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00；徽标 候选 · 未发布；/R3/ HTTP 404"
+    },
+    {
+      "name": "暂停点 B：旧二维码与现行版仍可查表",
+      "pass": true,
+      "detail": "R1 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00；R2 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00"
+    },
+    {
+      "name": "暂停点 B：内部调试文件为 0",
+      "pass": true,
+      "detail": "13 项探测全部符合预期（404/401）"
+    },
+    {
+      "name": "暂停点 B：交接仍有待核对（续传后才能给新结论）",
+      "pass": true,
+      "detail": "待核对：候选发布结论；/R3/ 正式入口"
+    },
+    {
+      "name": "暂停点 B：候选资料量可取得（营业表到齐）",
+      "pass": true,
+      "detail": "候选目录 466 B；浏览器加载 232392 B"
+    },
+    {
+      "name": "续传发布：/R3/ 可取且标为已发布（R3 时间）",
+      "pass": true,
+      "detail": "/R3/ HTTP 200；徽标 已发布；营业表 松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00"
+    },
+    {
+      "name": "续传发布：候选暂存仍为未发布",
+      "pass": true,
+      "detail": "/candidate/ 徽标 候选 · 未发布；营业表 松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00"
+    },
+    {
+      "name": "续传发布：现行版 R2 全部入口仍可查表",
+      "pass": true,
+      "detail": "R2 根 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00；前缀 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00；/R2/ 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00"
+    },
+    {
+      "name": "续传发布：旧二维码 R1 仍显示印出时版次时间",
+      "pass": true,
+      "detail": "R1 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00"
+    },
+    {
+      "name": "续传发布：内部调试文件为 0",
+      "pass": true,
+      "detail": "13 项探测全部符合预期（404/401）"
+    },
+    {
+      "name": "续传发布：旧页跨越两次中断后仍显示本页版次时间",
+      "pass": true,
+      "detail": "旧页 R2 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00；旧页 R1 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00"
+    },
+    {
+      "name": "续传发布：交接给出新的发布结论（/R3/ 已通过）",
+      "pass": true,
+      "detail": "交接已通过 5 项"
+    },
+    {
+      "name": "候选发布全程未改动 R1/R2 已发布资产（旧页不受影响）",
+      "pass": true,
+      "detail": "R1、R2、directory 三目录文件与摘要前后一致"
+    },
+    {
+      "name": "三版去向与发布状态与页面实测一致",
+      "pass": true,
+      "detail": "R1/R2/R3 登记与页面一致"
+    },
+    {
+      "name": "两次中断后均有等待与重取资料量记录",
+      "pass": true,
+      "detail": "A 等待 27306 ms；B 等待 10516 ms；恢复后 /R3/ 加载 232372 B"
+    }
+  ],
+  "overallPass": true,
+  "verdict": "RESUME_ACCEPTANCE_PASS",
+  "finishedAt": "2026-12-10T20:49:45.201Z"
+}

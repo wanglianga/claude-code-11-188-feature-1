@@ -1,7 +1,8 @@
 /**
  * 生成柜台二维码材料：
- *  1. src/generated/qr-codes.ts —— 目录页面内嵌的二维码（SVG data URL）与载荷；
+ *  1. src/generated/qr-codes-<r>.ts —— 目录页面内嵌的二维码（SVG data URL）与载荷；
  *  2. dispatch/<R1|R2>/ —— 服务车/柜台打印发行包（index.html + badge.png + legend.svg）；
+ *     R3 为候选版，发布把关通过前不产出印刷包；
  *  3. reports/qr-manifest.json —— 全部二维码载荷、入口路径与产物字节（验收据此逐入口走流程）。
  *
  * 二维码编码的是“版次入口 + 网点哈希深链”，例如
@@ -30,6 +31,8 @@ const ENTRY_VARIANTS = [
   { release: "R2", entryKind: "root", entryPath: "/" },
   { release: "R2", entryKind: "directory", entryPath: "/directory/" },
   { release: "R2", entryKind: "R2", entryPath: "/R2/" },
+  { release: "R3", entryKind: "candidate", entryPath: "/candidate/" },
+  { release: "R3", entryKind: "R3", entryPath: "/R3/" },
 ];
 
 function payloadFor(variant, outletId) {
@@ -59,7 +62,7 @@ async function qrPngBuffer(text, width = 320) {
 
 const artifacts = [];
 const codes = [];
-const entries = { R1: [], R2: [] };
+const entries = { R1: [], R2: [], R3: [] };
 const files = [];
 
 function trackFile(relPath, content) {
@@ -115,7 +118,7 @@ function renderQrModule(release, releaseCodes) {
 export interface QrCodeArtifact {
   key: string;
   release: "${release}";
-  entryKind: "root" | "directory" | "R1" | "R2";
+  entryKind: "root" | "directory" | "R1" | "R2" | "R3" | "candidate";
   outletId: string | null;
   payload: string;
   svgDataUrl: string;
@@ -129,12 +132,12 @@ export const QR_BY_KEY: Record<string, QrCodeArtifact> = Object.fromEntries(
 `;
 }
 
-for (const release of ["R1", "R2"]) {
+for (const release of ["R1", "R2", "R3"]) {
   const releaseCodes = codes.filter((c) => c.release === release);
   trackFile(`src/generated/qr-codes-${release.toLowerCase()}.ts`, renderQrModule(release, releaseCodes));
 }
 
-// 3) 可打印发行包 dispatch/<release>/（服务车/柜台拿到的印刷包）
+// 3) 可打印发行包 dispatch/<release>/（服务车/柜台拿到的印刷包；仅已发布版次）
 const legendSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="报到标记">
   <path fill="#176c54" d="M60 8 115 105H5z"/>
   <path fill="#fff" d="M54 42h12v26H54zm0 34h12v12H54z"/>
@@ -223,4 +226,5 @@ trackFile("reports/qr-manifest.json", JSON.stringify(manifest, null, 2));
 rmSync(join(repoRoot, "qr-dist"), { recursive: true, force: true });
 
 const totalQrBytes = files.filter((f) => f.path.startsWith("dispatch/")).reduce((sum, f) => sum + f.bytes, 0);
-console.log(`[qr] 生成 ${codes.length} 个二维码载荷、${entries.R1.length + entries.R2.length} 个验收入口；dispatch 材料 ${files.filter((f) => f.path.startsWith("dispatch/")).length} 个文件 / ${totalQrBytes} 字节`);
+const totalEntries = entries.R1.length + entries.R2.length + entries.R3.length;
+console.log(`[qr] 生成 ${codes.length} 个二维码载荷、${totalEntries} 个验收入口（R1 ${entries.R1.length} / R2 ${entries.R2.length} / R3 ${entries.R3.length}）；dispatch 材料 ${files.filter((f) => f.path.startsWith("dispatch/")).length} 个文件 / ${totalQrBytes} 字节`);

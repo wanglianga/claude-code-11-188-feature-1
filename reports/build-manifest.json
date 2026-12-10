@@ -1,7 +1,25 @@
 {
-  "generatedAt": "2026-12-10T18:48:00.362Z",
+  "generatedAt": "2026-12-10T20:48:26.523Z",
   "siteDir": "site",
   "layout": [
+    {
+      "release": "R2",
+      "target": "",
+      "entry": "/",
+      "role": "根路径现行版入口"
+    },
+    {
+      "release": "R2",
+      "target": "directory",
+      "entry": "/directory/",
+      "role": "目录前缀迁移入口"
+    },
+    {
+      "release": "R2",
+      "target": "R2",
+      "entry": "/R2/",
+      "role": "现行版次二维码入口"
+    },
     {
       "release": "R1",
       "target": "R1",
@@ -15,18 +33,18 @@
       "mapFiles": [
         {
           "path": "assets/hours-BCzLuDYx.js.map",
-          "bytes": 687
+          "bytes": 709
         },
         {
           "path": "assets/hours-BzywsOJ-.js.map",
-          "bytes": 1712
+          "bytes": 1766
         },
         {
-          "path": "assets/index-1xexiUjG.js.map",
-          "bytes": 912414
+          "path": "assets/index-nNy2rTKp.js.map",
+          "bytes": 916634
         }
       ],
-      "publicBuildBytes": 217088,
+      "publicBuildBytes": 218274,
       "expectedHours": {
         "songqiao": "周一至周五 09:00–17:00",
         "hekou": "周一至周五 08:30–17:30",
@@ -46,26 +64,77 @@
       "mapFiles": [
         {
           "path": "assets/hours-BCzLuDYx.js.map",
-          "bytes": 687
+          "bytes": 709
         },
         {
           "path": "assets/hours-ByceMnIT.js.map",
-          "bytes": 1605
+          "bytes": 1657
         },
         {
-          "path": "assets/index-DK8Hk7qm.js.map",
-          "bytes": 938785
+          "path": "assets/index-DaDkKphR.js.map",
+          "bytes": 943005
         }
       ],
-      "publicBuildBytes": 241812,
+      "publicBuildBytes": 242995,
       "expectedHours": {
         "songqiao": "周一至周五 10:00–18:00",
         "hekou": "周一至周五 08:30–17:30",
         "qingshi": "周一至周五 09:00–16:30",
         "donggang": "周一至周五 10:00–18:00"
       },
+      "entries": [
+        {
+          "target": "",
+          "entry": "/",
+          "role": "根路径现行版入口"
+        },
+        {
+          "target": "directory",
+          "entry": "/directory/",
+          "role": "目录前缀迁移入口"
+        },
+        {
+          "target": "R2",
+          "entry": "/R2/",
+          "role": "现行版次二维码入口"
+        }
+      ]
+    },
+    "R3": {
+      "buildDir": ".build/R3",
+      "mapFiles": [
+        {
+          "path": "assets/hours-42y60KuI.js.map",
+          "bytes": 1662
+        },
+        {
+          "path": "assets/hours-BCzLuDYx.js.map",
+          "bytes": 709
+        },
+        {
+          "path": "assets/index-BmYujt87.js.map",
+          "bytes": 931394
+        }
+      ],
+      "publicBuildBytes": 232342,
+      "expectedHours": {
+        "songqiao": "周一至周五 08:00–16:00",
+        "hekou": "周一至周五 08:30–17:30",
+        "qingshi": "周一至周五 09:00–16:30",
+        "donggang": "周一至周五 10:00–18:00"
+      },
       "entries": []
     }
+  },
+  "publication": {
+    "published": [
+      "R1",
+      "R2"
+    ],
+    "candidate": [
+      "R3"
+    ],
+    "note": "R3 候选版尚未发布；首页可先可见（/candidate/），营业表到齐且交接完成后由发布把关晋升 /R3/。"
   },
   "securityScan": {
     "mapFilesInSite": [],
@@ -74,6 +143,6 @@
     "publicInternalSourceBytes": 0,
     "publicDebugMapBytes": 0
   },
-  "siteTotalBytes": 985362,
-  "siteFileCount": 44
+  "siteTotalBytes": 993443,
+  "siteFileCount": 49
 }

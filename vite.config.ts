@@ -5,9 +5,10 @@ import { dirname, resolve } from "node:path";
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 
-// 构建期选择发行版：R1（旧印出版）或 R2（当前版）。
+// 构建期选择发行版：R1（旧印出版）、R2（现行版）或 R3（候选版/第三版）。
 // 每个发行版是一次独立、可单独重建的 Vite 构建，只打包本版专属营业表。
-const release = (process.env.VITE_RELEASE === "R1" ? "R1" : "R2") as "R1" | "R2";
+const requested = process.env.VITE_RELEASE;
+const release = (requested === "R1" || requested === "R3" ? requested : "R2") as "R1" | "R2" | "R3";
 const releaseSlug = release.toLowerCase();
 const hoursFile = process.env.VITE_HOURS_FILE
   ? resolve(repoRoot, process.env.VITE_HOURS_FILE)

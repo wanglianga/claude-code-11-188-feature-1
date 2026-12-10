@@ -1,0 +1,165 @@
+{
+  "sessions": [
+    {
+      "scenario": "three-edition",
+      "release": "R3",
+      "phase": "published",
+      "pauses": [
+        {
+          "point": "A",
+          "name": "只到齐首页（营业表未到齐）",
+          "at": "2026-12-10T20:49:11.267Z",
+          "phase": "pause-home",
+          "candidateVisible": true,
+          "candidateHoursAvailable": false,
+          "r3Present": false,
+          "publicCandidateBytes": 231595,
+          "probe": {
+            "baseUrl": "http://127.0.0.1:8137",
+            "browser": "131.0.6778.33",
+            "entries": [
+              {
+                "entry": "/candidate/",
+                "httpStatus": 200,
+                "version": "发行版 R3",
+                "candidateStatus": "候选 · 未发布",
+                "hours": null,
+                "pass": false,
+                "detail": "营业表未取得：page.waitForSelector: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=hours-status]') to be",
+                "firstReliableConclusionMs": 4839
+              },
+              {
+                "entry": "/R1/",
+                "httpStatus": 200,
+                "version": "发行版 R1",
+                "candidateStatus": "已发布",
+                "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+                "pass": true,
+                "detail": "版次 发行版 R1；营业表 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+                "firstReliableConclusionMs": 762
+              },
+              {
+                "entry": "/",
+                "httpStatus": 200,
+                "version": "发行版 R2",
+                "candidateStatus": "已发布",
+                "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+                "pass": true,
+                "detail": "版次 发行版 R2；营业表 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+                "firstReliableConclusionMs": 750
+              },
+              {
+                "entry": "/R3/",
+                "httpStatus": 404,
+                "version": null,
+                "hours": null,
+                "candidateStatus": null,
+                "pass": false,
+                "detail": "HTTP 404"
+              }
+            ],
+            "internalAuditClean": true,
+            "usedBrowser": true
+          }
+        },
+        {
+          "point": "B",
+          "name": "营业表已到齐但交接尚未完成",
+          "at": "2026-12-10T20:49:28.057Z",
+          "phase": "pause-hours",
+          "candidateVisible": true,
+          "candidateHoursAvailable": true,
+          "r3Present": false,
+          "publicCandidateBytes": 232536,
+          "probe": {
+            "baseUrl": "http://127.0.0.1:8137",
+            "browser": "131.0.6778.33",
+            "entries": [
+              {
+                "entry": "/candidate/",
+                "httpStatus": 200,
+                "version": "发行版 R3",
+                "candidateStatus": "候选 · 未发布",
+                "hours": "松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00",
+                "pass": true,
+                "detail": "版次 发行版 R3；营业表 松桥维修网点 · 工作日接单时间：周一至周五 08:00–16:00",
+                "firstReliableConclusionMs": 949
+              },
+              {
+                "entry": "/R1/",
+                "httpStatus": 200,
+                "version": "发行版 R1",
+                "candidateStatus": "已发布",
+                "hours": "松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+                "pass": true,
+                "detail": "版次 发行版 R1；营业表 松桥维修网点 · 工作日接单时间：周一至周五 09:00–17:00",
+                "firstReliableConclusionMs": 822
+              },
+              {
+                "entry": "/",
+                "httpStatus": 200,
+                "version": "发行版 R2",
+                "candidateStatus": "已发布",
+                "hours": "松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+                "pass": true,
+                "detail": "版次 发行版 R2；营业表 松桥维修网点 · 工作日接单时间：周一至周五 10:00–18:00",
+                "firstReliableConclusionMs": 756
+              },
+              {
+                "entry": "/R3/",
+                "httpStatus": 404,
+                "version": null,
+                "hours": null,
+                "candidateStatus": null,
+                "pass": false,
+                "detail": "HTTP 404"
+              }
+            ],
+            "internalAuditClean": true,
+            "usedBrowser": true
+          }
+        }
+      ],
+      "handoff": {
+        "at": "2026-12-10T20:49:39.128Z",
+        "report": "reports/handoff-report.json",
+        "finalNeedsCheck": 1
+      },
+      "publish": {
+        "at": "2026-12-10T20:49:38.573Z",
+        "pass": true,
+        "checks": [
+          {
+            "check": "候选首页已到齐",
+            "pass": true
+          },
+          {
+            "check": "候选营业表 chunk 已到齐",
+            "pass": true,
+            "files": [
+              "assets/hours-42y60KuI.js",
+              "assets/hours-BCzLuDYx.js"
+            ]
+          },
+          {
+            "check": "公开站点内部调试文件为 0",
+            "pass": true
+          }
+        ],
+        "audit": {
+          "mapFiles": [],
+          "mapBytes": 0,
+          "internalSourceFiles": [],
+          "internalSourceBytes": 0,
+          "sourceMappingUrlRefs": [],
+          "totalFiles": 55,
+          "totalBytes": 1225979,
+          "clean": true
+        }
+      },
+      "createdAt": "2026-12-10T20:49:03.596Z",
+      "updatedAt": "2026-12-10T20:49:39.128Z",
+      "archivedAt": "2026-12-10T20:51:09.342Z"
+    }
+  ]
+}
